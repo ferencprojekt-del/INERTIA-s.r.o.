@@ -65,6 +65,50 @@ nav a:hover { color: var(--accent); }
   opacity: 0.06;
   pointer-events: none;
 }
+/* Animácie stránky */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-53%) scale(1.03); }
+}
+
+.hero::after {
+  animation: logoFloat 9s ease-in-out infinite;
+}
+
+.hero-tag { animation: heroFadeUp 0.6s ease-out both; }
+.hero h1 { animation: heroFadeUp 0.7s ease-out 0.12s both; }
+.hero p { animation: heroFadeUp 0.7s ease-out 0.24s both; }
+.hero-btns { animation: heroFadeUp 0.7s ease-out 0.36s both; }
+.stats-bar { animation: heroFadeUp 0.8s ease-out 0.48s both; }
+
+/* Efekt postupného zobrazenia pri rolovaní */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animácia otvorenia galérie */
+.lightbox {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.lightbox.open {
+  opacity: 1;
+}
+.lb-img-wrap img {
+  transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
 .hero-inner { position: relative; z-index: 1; }
 .hero-tag {
   display: inline-flex;
@@ -465,6 +509,23 @@ if (e.key === 'ArrowRight') changeSlide(1);
 if (e.key === 'ArrowLeft') changeSlide(-1);
 });
 </script>
+const animatedElements = document.querySelectorAll('.service-card, .project-card, .feat, .contact-box, .section-head');
+animatedElements.forEach((el, index) => {
+  el.classList.add('reveal');
+  el.style.transitionDelay = ((index % 3) * 0.1) + 's';
+});
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+animatedElements.forEach(el => revealObserver.observe(el));
+
 
 </body>
 </html>
