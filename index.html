@@ -52,6 +52,19 @@ nav a:hover { color: var(--accent); }
   background-size: 40px 40px;
   pointer-events: none;
 }
+.hero::after {
+  content: "";
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 440px;
+  height: 440px;
+  background: url('logo.png') no-repeat center / contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.06;
+  pointer-events: none;
+}
 .hero-inner { position: relative; z-index: 1; }
 .hero-tag {
   display: inline-flex;
@@ -418,7 +431,7 @@ footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 
 
 <script>
 const galleries = {
-eurovea: { title: 'Eurovea Tower, Bratislava', files: ['eurovea-1.jpg','eurovea-2.JPEG','eurovea-3.JPEG','eurovea-4.JPEG','eurovea-5.JPEG','eurovea-6.jpg','eurovea-7.jpg','eurovea-8.jpg'] },
+eurovea: { title: 'Eurovea Tower, Bratislava', files: ['eurovea-1.jpg','eurovea-2.JPEG','eurovea-3.JPEG','eurovea-4.JPEG','eurovea-5.JPEG','eurovea-6.JPEG','eurovea-7.jpg','eurovea-8.jpg'] },
 klingerka: { title: 'Klingerka, Bratislava', files: ['klingerka-1.jpg','klingerka-2.jpg','klingerka-3.jpg','klingerka-4.jpg','klingerka-5.jpg','klingerka-6.jpg','klingerka-7.jpg'] },
 nuppu: { title: 'Obytný súbor NUPPU, Bratislava', files: ['nuppu-1.jpg','nuppu-2.jpg','nuppu-3.jpg','nuppu-4.jpg','nuppu-5.jpg','nuppu-6.jpg','nuppu-7.jpg'] },
 self: { title: 'Selfstorage Bratislava', files: ['self-1.jpg','self-2.jpg','self-3.jpg','self-4.jpg','self-5.jpg'] }
