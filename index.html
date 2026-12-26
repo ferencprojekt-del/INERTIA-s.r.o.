@@ -4,225 +4,109 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>INERTIA, s.r.o. | Statika stavieb a výkresy výstuže</title>
+<meta name="description" content="INERTIA, s.r.o. – projekčná činnosť v stavebníctve. Statika stavieb, statické výpočty podľa Eurokódov a realizačné výkresy tvaru a výstuže železobetónových konštrukcií.">
+<meta name="keywords" content="statika stavieb, výkresy výstuže, statik Bratislava, projekčná činnosť v stavebníctve, výkresy tvaru, INERTIA">
+<meta property="og:title" content="INERTIA, s.r.o. | Statika stavieb a výkresy výstuže">
+<meta property="og:description" content="Spoľahlivé statické výpočty, návrh nosných konštrukcií a precízne realizačné výkresy výstuže.">
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root {
-  --primary: #0b1120;
-  --primary-light: #1e293b;
-  --accent: #ea580c;
-  --accent-hover: #c2410c;
-  --accent-soft: rgba(234, 88, 12, 0.12);
-  --bg-page: #ffffff;
-  --bg-subtle: #f8fafc;
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --border: #e2e8f0;
-}
+:root { --primary: #0b1120; --accent: #ea580c; --accent-hover: #c2410c; --accent-soft: rgba(234,88,12,0.12); --bg-subtle: #f8fafc; --text-main: #0f172a; --text-muted: #475569; --border: #e2e8f0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; color: var(--text-main); background: var(--bg-page); -webkit-font-smoothing: antialiased; }
-h1, h2, h3, h4, .logo-text { font-family: 'Plus Jakarta Sans', sans-serif; }
-
-/* Navigácia */
-header { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--border); }
+body { font-family: 'Inter', -apple-system, sans-serif; line-height: 1.65; color: var(--text-main); background: #fff; }
+h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+header { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--border); }
 .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 .nav-bar { display: flex; justify-content: space-between; align-items: center; height: 82px; }
 .logo-img { height: 56px; width: auto; display: block; }
-nav ul { display: flex; list-style: none; gap: 32px; align-items: center; }
-nav a { color: var(--text-main); text-decoration: none; font-size: 0.94rem; font-weight: 600; transition: color 0.2s; }
+nav ul { display: flex; list-style: none; gap: 28px; align-items: center; }
+nav a { color: var(--text-main); text-decoration: none; font-size: 0.94rem; font-weight: 600; }
 nav a:hover { color: var(--accent); }
-.nav-cta { background: var(--primary); color: #fff !important; padding: 10px 20px; border-radius: 6px; font-size: 0.9rem !important; transition: background 0.2s; }
+.nav-cta { background: var(--primary); color: #fff !important; padding: 10px 20px; border-radius: 6px; font-size: 0.9rem !important; }
 .nav-cta:hover { background: var(--accent) !important; }
-
-/* Hero sekcia */
-.hero {
-  background: radial-gradient(circle at 80% 20%, #1e293b 0%, #0b1120 70%);
-  color: #fff;
-  padding: 100px 0 85px;
-  position: relative;
-  overflow: hidden;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-  pointer-events: none;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  right: 4%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 440px;
-  height: 440px;
-  background: url('logo.png') no-repeat center / contain;
-  filter: brightness(0) invert(1);
-  opacity: 0.06;
-  pointer-events: none;
-}
-/* Animácie stránky */
-@keyframes heroFadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes logoFloat {
-  0%, 100% { transform: translateY(-50%) scale(1); }
-  50% { transform: translateY(-53%) scale(1.03); }
-}
-
-.hero::after {
-  animation: logoFloat 9s ease-in-out infinite;
-}
-
-.hero-tag { animation: heroFadeUp 0.6s ease-out both; }
-.hero h1 { animation: heroFadeUp 0.7s ease-out 0.12s both; }
-.hero p { animation: heroFadeUp 0.7s ease-out 0.24s both; }
-.hero-btns { animation: heroFadeUp 0.7s ease-out 0.36s both; }
-.stats-bar { animation: heroFadeUp 0.8s ease-out 0.48s both; }
-
-/* Efekt postupného zobrazenia pri rolovaní */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Animácia otvorenia galérie */
-.lightbox {
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.lightbox.open {
-  opacity: 1;
-}
-.lb-img-wrap img {
-  transition: transform 0.3s ease, opacity 0.25s ease;
-}
-
+.hero { background: radial-gradient(circle at 80% 20%, #1e293b 0%, #0b1120 70%); color: #fff; padding: 100px 0 85px; position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; }
+@keyframes logoFloat { 0%, 100% { transform: translateY(-50%) scale(1); } 50% { transform: translateY(-53%) scale(1.03); } }
+@keyframes heroFadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.hero::after { content: ""; position: absolute; right: 4%; top: 50%; transform: translateY(-50%); width: 440px; height: 440px; background: url('logo.png') no-repeat center / contain; filter: brightness(0) invert(1); opacity: 0.06; pointer-events: none; animation: logoFloat 9s ease-in-out infinite; }
 .hero-inner { position: relative; z-index: 1; }
-.hero-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(234,88,12,0.14);
-  color: #fb923c;
-  border: 1px solid rgba(234,88,12,0.35);
-  padding: 6px 14px;
-  border-radius: 99px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  margin-bottom: 24px;
-}
-.hero-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.hero h1 { font-size: 3.1rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 22px; max-width: 780px; }
-.hero p { font-size: 1.15rem; color: #cbd5e1; max-width: 660px; margin-bottom: 38px; font-weight: 400; }
-.hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 60px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 15px 28px; border-radius: 6px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; font-size: 0.96rem; transition: all 0.2s; }
-.btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
-.btn-ghost { display: inline-flex; align-items: center; background: rgba(255,255,255,0.07); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 15px 28px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.96rem; transition: all 0.2s; }
-.btn-ghost:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.4); }
-
-/* Štatistiky v Hero */
-.stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; padding-top: 36px; border-top: 1px solid rgba(255,255,255,0.12); }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(234,88,12,0.14); color: #fb923c; border: 1px solid rgba(234,88,12,0.35); padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; margin-bottom: 24px; animation: heroFadeUp 0.6s ease-out both; }
+.hero h1 { font-size: 3rem; font-weight: 800; line-height: 1.15; margin-bottom: 22px; max-width: 780px; animation: heroFadeUp 0.7s ease-out 0.12s both; }
+.hero p { font-size: 1.14rem; color: #cbd5e1; max-width: 660px; margin-bottom: 38px; animation: heroFadeUp 0.7s ease-out 0.24s both; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 60px; animation: heroFadeUp 0.7s ease-out 0.36s both; }
+.btn { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; padding: 15px 28px; border-radius: 6px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; font-size: 0.96rem; }
+.btn:hover { background: var(--accent-hover); }
+.btn-ghost { display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.07); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 15px 28px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.96rem; }
+.btn-ghost:hover { background: rgba(255,255,255,0.14); }
+.stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; padding-top: 36px; border-top: 1px solid rgba(255,255,255,0.12); animation: heroFadeUp 0.8s ease-out 0.48s both; }
 .stat-item strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.75rem; font-weight: 800; color: #fff; }
 .stat-item span { font-size: 0.88rem; color: #94a3b8; }
-
-/* Sekcie */
-section { padding: 95px 0; scroll-margin-top: 82px; }
+section { padding: 90px 0; scroll-margin-top: 82px; }
 .bg-subtle { background: var(--bg-subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.section-head { margin-bottom: 50px; }
+.section-head { margin-bottom: 48px; }
 .eyebrow { display: block; color: var(--accent); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
-.section-title { font-size: 2.25rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; margin-bottom: 14px; }
-.section-subtitle { color: var(--text-muted); font-size: 1.06rem; max-width: 660px; }
-
-/* Karty služieb */
+.section-title { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin-bottom: 14px; }
+.section-subtitle { color: var(--text-muted); font-size: 1.05rem; max-width: 660px; }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 28px; }
-.service-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 34px; transition: all 0.25s; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
-.service-card:hover { transform: translateY(-5px); border-color: #cbd5e1; box-shadow: 0 18px 35px rgba(15,23,42,0.08); }
+.service-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 34px; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(15,23,42,0.08); }
 .icon-box { width: 48px; height: 48px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; margin-bottom: 22px; }
 .service-card h3 { font-size: 1.3rem; margin-bottom: 12px; color: var(--primary); }
 .service-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 18px; }
 .service-card ul { list-style: none; border-top: 1px solid var(--border); padding-top: 16px; }
-.service-card ul li { position: relative; padding-left: 20px; margin-bottom: 8px; font-size: 0.92rem; color: var(--text-main); }
-.service-card ul li::before { content: "▪"; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
-/* Referencie */
+.service-card ul li { padding-left: 18px; position: relative; margin-bottom: 8px; font-size: 0.92rem; }
+.service-card ul li::before { content: "•"; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
-.project-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.25s; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
-.project-card:hover { transform: translateY(-5px); box-shadow: 0 18px 35px rgba(15,23,42,0.09); border-color: #cbd5e1; }
+.project-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
+.project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(15,23,42,0.09); }
 .project-cover { position: relative; width: 100%; height: 245px; background: #1e293b; cursor: pointer; overflow: hidden; }
-.project-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
-.project-card:hover .project-cover img { transform: scale(1.05); }
-.photo-pill { position: absolute; bottom: 14px; right: 14px; background: rgba(11,17,32,0.88); backdrop-filter: blur(4px); color: #fff; padding: 6px 13px; border-radius: 6px; font-size: 0.82rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.project-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.project-card:hover .project-cover img { transform: scale(1.04); }
+.photo-pill { position: absolute; bottom: 14px; right: 14px; background: rgba(11,17,32,0.88); color: #fff; padding: 6px 13px; border-radius: 6px; font-size: 0.82rem; font-weight: 600; }
 .project-body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
-.loc-tag { display: inline-block; align-self: flex-start; color: var(--accent); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.loc-tag { color: var(--accent); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; display: block; }
 .project-body h3 { font-size: 1.35rem; margin-bottom: 10px; color: var(--primary); }
 .project-body p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 18px; }
 .project-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px; }
-.scope-text { font-size: 0.88rem; color: var(--text-main); }
-.gallery-btn { background: var(--bg-subtle); color: var(--primary); border: 1px solid var(--border); padding: 11px 18px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; cursor: pointer; align-self: flex-start; transition: all 0.2s; }
-.gallery-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-/* Výhody */
+.scope-text { font-size: 0.88rem; }
+.gallery-btn { background: var(--bg-subtle); color: var(--primary); border: 1px solid var(--border); padding: 11px 18px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; cursor: pointer; align-self: flex-start; }
+.gallery-btn:hover { background: var(--primary); color: #fff; }
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
 .feat { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 26px; }
-.feat-num { display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.9rem; color: var(--accent); margin-bottom: 10px; }
+.feat-num { display: block; font-weight: 800; font-size: 0.9rem; color: var(--accent); margin-bottom: 10px; }
 .feat h4 { font-size: 1.12rem; color: var(--primary); margin-bottom: 8px; }
 .feat p { font-size: 0.92rem; color: var(--text-muted); }
-
-/* Kontakt */
-.contact-box { background: radial-gradient(circle at 90% 10%, #1e293b 0%, #0b1120 75%); color: #fff; border-radius: 14px; padding: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center; box-shadow: 0 20px 40px rgba(11,17,32,0.18); }
-.contact-box h2 { font-size: 2.1rem; margin-bottom: 16px; letter-spacing: -0.02em; }
-.contact-box p { color: #cbd5e1; margin-bottom: 28px; font-size: 1.02rem; }
-.actions { display: flex; flex-wrap: wrap; gap: 14px; }
-.details { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 28px; }
-.details p { margin-bottom: 12px; color: #f8fafc; font-size: 0.95rem; }
-.details p:last-child { margin-bottom: 0; }
-.details strong { color: #fb923c; display: inline-block; width: 135px; font-weight: 600; }
-.details a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); }
-.details a:hover { border-bottom-color: var(--accent); color: #fb923c; }
-
+.contact-box { background: radial-gradient(circle at 90% 10%, #1e293b 0%, #0b1120 75%); color: #fff; border-radius: 14px; padding: 50px; display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 44px; align-items: start; }
+.contact-box h2 { font-size: 2rem; margin-bottom: 14px; }
+.contact-box > div > p { color: #cbd5e1; margin-bottom: 24px; }
+.details { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 24px; margin-bottom: 20px; }
+.details p { margin-bottom: 10px; color: #f8fafc; font-size: 0.94rem; }
+.details strong { color: #fb923c; display: inline-block; width: 130px; }
+.details a { color: #fff; text-decoration: underline; }
+.contact-form { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 15px; }
+.contact-form h3 { font-size: 1.25rem; color: #fff; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 0.85rem; font-weight: 600; color: #cbd5e1; }
+.form-group input, .form-group textarea { width: 100%; padding: 12px 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(11,17,32,0.6); color: #fff; font-family: inherit; font-size: 0.95rem; }
+.form-group textarea { min-height: 105px; resize: vertical; }
 footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 20px; font-size: 0.88rem; }
-
-/* Lightbox */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
 .lightbox { display: none; position: fixed; inset: 0; background: rgba(7,11,20,0.96); z-index: 2000; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
 .lightbox.open { display: flex; }
 .lb-header { position: absolute; top: 20px; left: 28px; right: 28px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
-.lb-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; font-weight: 700; }
-.lb-close { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; line-height: 1; }
-.lb-close:hover { background: var(--accent); }
+.lb-title { font-size: 1.15rem; font-weight: 700; }
+.lb-close { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; }
 .lb-img-wrap { max-width: 90vw; max-height: 75vh; display: flex; align-items: center; justify-content: center; }
-.lb-img-wrap img { max-width: 100%; max-height: 75vh; border-radius: 6px; box-shadow: 0 15px 40px rgba(0,0,0,0.6); }
+.lb-img-wrap img { max-width: 100%; max-height: 75vh; border-radius: 6px; }
 .lb-controls { margin-top: 20px; display: flex; align-items: center; gap: 22px; color: #fff; font-weight: 600; }
-.lb-nav { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: background 0.2s; }
-.lb-nav:hover { background: var(--accent); border-color: var(--accent); }
-
-@media (max-width: 768px) {
-  .hero { padding: 70px 0 60px; }
-  .hero h1 { font-size: 2.1rem; }
-  nav ul { gap: 14px; }
-  nav a { font-size: 0.85rem; }
-  .nav-cta { display: none; }
-  .logo-img { height: 46px; }
-  .contact-box { padding: 32px 22px; }
-  .details strong { display: block; margin-bottom: 2px; }
-  .grid-2 { grid-template-columns: 1fr; }
-}
+.lb-nav { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+@media (max-width: 768px) { .hero h1 { font-size: 2.1rem; } nav ul { gap: 14px; } nav a { font-size: 0.85rem; } .nav-cta { display: none; } .logo-img { height: 46px; } .contact-box { padding: 30px 20px; } .details strong { display: block; } .grid-2 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-
 <header>
 <div class="container nav-bar">
 <a href="#"><img src="logo.png" alt="INERTIA, s.r.o." class="logo-img"></a>
@@ -254,6 +138,7 @@ footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 
 </div>
 </div>
 </div>
+
 <section id="sluzby" class="bg-subtle">
 <div class="container">
 <div class="section-head">
@@ -297,13 +182,12 @@ footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 
 </div>
 </div>
 </section>
-
 <section id="referencie">
 <div class="container">
 <div class="section-head">
 <span class="eyebrow">Portfólio</span>
 <h2 class="section-title">Vybrané projekty a referencie</h2>
-<p class="section-subtitle">Kliknutím na fotografiu alebo tlačidlo otvoríte galériu zo stavby a projekčnej dokumentácie.</p>
+<p class="section-subtitle">Kliknutím na fotografiu alebo tlačidlo otvoríte galériu zo stavby a ukážky výkresovej dokumentácie.</p>
 </div>
 <div class="grid-2">
 
@@ -372,23 +256,33 @@ footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 
 </div>
 
 <div class="project-card">
+<div class="project-cover" onclick="openGallery('nemocnica')">
+<img src="nemocnica-1.jpg" alt="Univerzitná nemocnica sv. Martina">
+<span class="photo-pill">Ukážky výkresov (3)</span>
+</div>
 <div class="project-body">
 <span class="loc-tag">Martin • Zdravotnícka stavba</span>
 <h3>Univerzitná nemocnica sv. Martina</h3>
 <p>Rozsiahly moderný medicínsky komplex s vysokými nárokmi na flexibilitu konštrukčného systému, veľké rozpony a technickú infraštruktúru.</p>
 <div class="project-footer">
 <div class="scope-text"><strong>Rozsah prác:</strong> Projekčná príprava statiky a výkresy tvaru a výstuže</div>
+<button class="gallery-btn" onclick="openGallery('nemocnica')">Zobraziť výkresy (3)</button>
 </div>
 </div>
 </div>
 
 <div class="project-card">
+<div class="project-cover" onclick="openGallery('ruzinov')">
+<img src="ruzinov-1.jpg" alt="Obytný súbor Nový Ružinov">
+<span class="photo-pill">Ukážky výkresov (3)</span>
+</div>
 <div class="project-body">
 <span class="loc-tag">Bratislava • Rezidenčná štvrť</span>
 <h3>Obytný súbor Nový Ružinov</h3>
 <p>Moderný bytový súbor pozostávajúci z viacerých samostatných objektov (Miranda, Astrid, Aurora) s podzemnými garážami a občianskou vybavenosťou.</p>
 <div class="project-footer">
 <div class="scope-text"><strong>Rozsah prác:</strong> Statické riešenie a výkresová dokumentácia vystuženia</div>
+<button class="gallery-btn" onclick="openGallery('ruzinov')">Zobraziť výkresy (3)</button>
 </div>
 </div>
 </div>
@@ -405,26 +299,10 @@ footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 
 <p class="section-subtitle">Dôraz kladieme na presnosť výkresov, čitateľnosť pre realizáciu na stavbe a spoľahlivú komunikáciu.</p>
 </div>
 <div class="features">
-<div class="feat">
-<span class="feat-num">01 / PRESNOSŤ</span>
-<h4>Prehľadné výkresy</h4>
-<p>Výkresy výstuže spracúvame tak, aby boli na stavbe jednoznačné a minimalizovali chyby pri viazaní ocele.</p>
-</div>
-<div class="feat">
-<span class="feat-num">02 / HOSPODÁRNOSŤ</span>
-<h4>Optimalizácia nákladov</h4>
-<p>Navrhujeme konštrukcie bezpečne, no zároveň efektívne z hľadiska spotreby betónu a výstuže.</p>
-</div>
-<div class="feat">
-<span class="feat-num">03 / SPOĽAHLIVOSŤ</span>
-<h4>Dodržanie termínov</h4>
-<p>Flexibilita pri zapracovaní architektonických a klientskych zmien počas projekčných prác.</p>
-</div>
-<div class="feat">
-<span class="feat-num">04 / TECHNOLÓGIE</span>
-<h4>Moderný CAD/BIM softvér</h4>
-<p>Využívame profesionálne výpočtové a konštrukčné nástroje pre presné modely a výkazy.</p>
-</div>
+<div class="feat"><span class="feat-num">01 / PRESNOSŤ</span><h4>Prehľadné výkresy</h4><p>Výkresy výstuže spracúvame tak, aby boli na stavbe jednoznačné a minimalizovali chyby pri viazaní ocele.</p></div>
+<div class="feat"><span class="feat-num">02 / HOSPODÁRNOSŤ</span><h4>Optimalizácia nákladov</h4><p>Navrhujeme konštrukcie bezpečne, no zároveň efektívne z hľadiska spotreby betónu a výstuže.</p></div>
+<div class="feat"><span class="feat-num">03 / SPOĽAHLIVOSŤ</span><h4>Dodržanie termínov</h4><p>Flexibilita pri zapracovaní architektonických a klientskych zmien počas projekčných prác.</p></div>
+<div class="feat"><span class="feat-num">04 / TECHNOLÓGIE</span><h4>Moderný CAD/BIM softvér</h4><p>Využívame profesionálne výpočtové a konštrukčné nástroje pre presné modely a výkazy.</p></div>
 </div>
 </div>
 </section>
@@ -434,12 +312,7 @@ footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 
 <div class="contact-box">
 <div>
 <h2>Máte rozpracovaný projekt?</h2>
-<p>Potrebujete vypracovať statiku stavby alebo realizačné výkresy výstuže? Ozvite sa nám a radi preberieme podklady k vášmu projektu.</p>
-<div class="actions">
-<a href="mailto:ferencprojekt@gmail.com" class="btn">Napísať e-mail</a>
-<a href="tel:+421918103949" class="btn-ghost">Zavolať: +421 918 103 949</a>
-</div>
-</div>
+<p>Potrebujete vypracovať statiku stavby alebo realizačné výkresy výstuže? Ozvite sa nám telefonicky alebo cez kontaktný formulár.</p>
 <div class="details">
 <p><strong>Obchodné meno:</strong> INERTIA, s.r.o.</p>
 <p><strong>Konateľ:</strong> Ing. Ján Ferenc</p>
@@ -448,29 +321,31 @@ footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 
 <p><strong>Sídlo:</strong> Furdekova 1620/6, 851 03 Bratislava - Petržalka</p>
 <p><strong>IČO:</strong> 54 192 641</p>
 </div>
+<a href="tel:+421918103949" class="btn-ghost">Zavolať: +421 918 103 949</a>
+</div>
+
+<form class="contact-form" action="https://formsubmit.co" method="POST">
+<h3>Nezáväzný dopyt</h3>
+<input type="hidden" name="_subject" value="Nový dopyt z webu INERTIA, s.r.o.">
+<input type="hidden" name="_captcha" value="false">
+<div class="form-group"><label for="meno">Meno / Názov firmy *</label><input type="text" id="meno" name="Meno" required placeholder="Napr. Ing. Peter Novák"></div>
+<div class="form-group"><label for="email">Váš e-mail *</label><input type="email" id="email" name="Email" required placeholder="vas@email.sk"></div>
+<div class="form-group"><label for="telefon">Telefónne číslo</label><input type="tel" id="telefon" name="Telefon" placeholder="+421 9XX XXX XXX"></div>
+<div class="form-group"><label for="sprava">Stručný popis projektu *</label><textarea id="sprava" name="Sprava" required placeholder="Typ stavby, lokalita, stupeň dokumentácie..."></textarea></div>
+<button type="submit" class="btn">Odoslať dopyt</button>
+</form>
 </div>
 </div>
 </section>
 
 <footer>
-<div class="container">
-<p>&copy; 2026 INERTIA, s.r.o. • Projekčná činnosť v stavebníctve • Furdekova 1620/6, Bratislava - Petržalka • IČO: 54 192 641</p>
-</div>
+<div class="container"><p>&copy; 2026 INERTIA, s.r.o. • Furdekova 1620/6, Bratislava - Petržalka • IČO: 54 192 641</p></div>
 </footer>
 
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeGallery()">
-<div class="lb-header">
-<span class="lb-title" id="lb-title">Galéria</span>
-<button class="lb-close" onclick="closeGallery()">&times;</button>
-</div>
-<div class="lb-img-wrap">
-<img id="lb-img" src="" alt="Fotografia projektu">
-</div>
-<div class="lb-controls">
-<button class="lb-nav" onclick="changeSlide(-1)">&larr; Predchádzajúca</button>
-<span id="lb-counter">1 / 1</span>
-<button class="lb-nav" onclick="changeSlide(1)">Ďalšia &rarr;</button>
-</div>
+<div class="lb-header"><span class="lb-title" id="lb-title">Galéria</span><button class="lb-close" onclick="closeGallery()">&times;</button></div>
+<div class="lb-img-wrap"><img id="lb-img" src="" alt="Fotografia projektu"></div>
+<div class="lb-controls"><button class="lb-nav" onclick="changeSlide(-1)">&larr; Predchádzajúca</button><span id="lb-counter">1 / 1</span><button class="lb-nav" onclick="changeSlide(1)">Ďalšia &rarr;</button></div>
 </div>
 
 <script>
@@ -478,54 +353,13 @@ const galleries = {
 eurovea: { title: 'Eurovea Tower, Bratislava', files: ['eurovea-1.jpg','eurovea-2.JPEG','eurovea-3.JPEG','eurovea-4.JPEG','eurovea-5.JPEG','eurovea-6.JPEG','eurovea-7.jpg','eurovea-8.jpg'] },
 klingerka: { title: 'Klingerka, Bratislava', files: ['klingerka-1.jpg','klingerka-2.jpg','klingerka-3.jpg','klingerka-4.jpg','klingerka-5.jpg','klingerka-6.jpg','klingerka-7.jpg'] },
 nuppu: { title: 'Obytný súbor NUPPU, Bratislava', files: ['nuppu-1.jpg','nuppu-2.jpg','nuppu-3.jpg','nuppu-4.jpg','nuppu-5.jpg','nuppu-6.jpg','nuppu-7.jpg'] },
-self: { title: 'Selfstorage Bratislava', files: ['self-1.jpg','self-2.jpg','self-3.jpg','self-4.jpg','self-5.jpg'] }
+self: { title: 'Selfstorage Bratislava', files: ['self-1.jpg','self-2.jpg','self-3.jpg','self-4.jpg','self-5.jpg'] },
+nemocnica: { title: 'Univerzitná nemocnica sv. Martina – výkresy', files: ['nemocnica-1.jpg','nemocnica-2.jpg','nemocnica-3.jpg'] },
+ruzinov: { title: 'Obytný súbor Nový Ružinov – výkresy', files: ['ruzinov-1.jpg','ruzinov-2.jpg','ruzinov-3.jpg'] }
 };
 let currentKey = '';
 let currentIdx = 0;
-function openGallery(key) {
-currentKey = key;
-currentIdx = 0;
-updateLightbox();
-document.getElementById('lightbox').classList.add('open');
-}
-function closeGallery() {
-document.getElementById('lightbox').classList.remove('open');
-}
-function changeSlide(dir) {
-const total = galleries[currentKey].files.length;
-currentIdx = (currentIdx + dir + total) % total;
-updateLightbox();
-}
-function updateLightbox() {
-const g = galleries[currentKey];
-document.getElementById('lb-title').textContent = g.title;
-document.getElementById('lb-img').src = g.files[currentIdx];
-document.getElementById('lb-counter').textContent = (currentIdx + 1) + ' / ' + g.files.length;
-}
-document.addEventListener('keydown', function(e) {
-if (!document.getElementById('lightbox').classList.contains('open')) return;
-if (e.key === 'Escape') closeGallery();
-if (e.key === 'ArrowRight') changeSlide(1);
-if (e.key === 'ArrowLeft') changeSlide(-1);
-});
-</script>
-const animatedElements = document.querySelectorAll('.service-card, .project-card, .feat, .contact-box, .section-head');
-animatedElements.forEach((el, index) => {
-  el.classList.add('reveal');
-  el.style.transitionDelay = ((index % 3) * 0.1) + 's';
-});
+function openGallery(key) { currentKey = key; currentIdx = 0; updateLightbox(); document.getElementById('lightbox').classList.add('open'); }
+function closeGallery() { document.getElementById('lightbox').classList.remove('open'); }
+function changeSlide(dir) { const total = galleries[currentKey].files.length; currentIdx = (currentIdx + dir + total) % total; updateLightbox(); }
 
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-animatedElements.forEach(el => revealObserver.observe(el));
-
-
-</body>
-</html>
