@@ -258,7 +258,7 @@ footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 
 
 <div class="project-card">
 <div class="project-cover" onclick="openGallery('nemocnica')">
-<img src="nemocnica-1.PNG" alt="Univerzitná nemocnica sv. Martina">
+<img src="nemocnica-1.png" alt="Univerzitná nemocnica sv. Martina">
 <span class="photo-pill">Ukážky výkresov (3)</span>
 </div>
 <div class="project-body">
@@ -274,7 +274,7 @@ footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 
 
 <div class="project-card">
 <div class="project-cover" onclick="openGallery('ruzinov')">
-<img src="ruzinov-1.PNG" alt="Obytný súbor Nový Ružinov">
+<img src="ruzinov-1.png" alt="Obytný súbor Nový Ružinov">
 <span class="photo-pill">Ukážky výkresov (3)</span>
 </div>
 <div class="project-body">
@@ -355,12 +355,51 @@ eurovea: { title: 'Eurovea Tower, Bratislava', files: ['eurovea-1.jpg','eurovea-
 klingerka: { title: 'Klingerka, Bratislava', files: ['klingerka-1.jpg','klingerka-2.jpg','klingerka-3.jpg','klingerka-4.jpg','klingerka-5.jpg','klingerka-6.jpg','klingerka-7.jpg'] },
 nuppu: { title: 'Obytný súbor NUPPU, Bratislava', files: ['nuppu-1.jpg','nuppu-2.jpg','nuppu-3.jpg','nuppu-4.jpg','nuppu-5.jpg','nuppu-6.jpg','nuppu-7.jpg'] },
 self: { title: 'Selfstorage Bratislava', files: ['self-1.jpg','self-2.jpg','self-3.jpg','self-4.jpg','self-5.jpg'] },
-nemocnica: { title: 'Univerzitná nemocnica sv. Martina – výkresy', files: ['nemocnica-1.PNG','nemocnica-2.PNG','nemocnica-3.PNG'] },
-ruzinov: { title: 'Obytný súbor Nový Ružinov – výkresy', files: ['ruzinov-1.PNG','ruzinov-2.PNG','ruzinov-3.PNG'] }
+nemocnica: { title: 'Univerzitná nemocnica sv. Martina – výkresy', files: ['nemocnica-1.png','nemocnica-2.png','nemocnica-3.png'] },
+ruzinov: { title: 'Obytný súbor Nový Ružinov – výkresy', files: ['ruzinov-1.png','ruzinov-2.png','ruzinov-3.png'] }
 };
 let currentKey = '';
 let currentIdx = 0;
-function openGallery(key) { currentKey = key; currentIdx = 0; updateLightbox(); document.getElementById('lightbox').classList.add('open'); }
-function closeGallery() { document.getElementById('lightbox').classList.remove('open'); }
-function changeSlide(dir) { const total = galleries[currentKey].files.length; currentIdx = (currentIdx + dir + total) % total; updateLightbox(); }
-
+function openGallery(key) {
+  currentKey = key;
+  currentIdx = 0;
+  updateLightbox();
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeGallery() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+function changeSlide(dir) {
+  const total = galleries[currentKey].files.length;
+  currentIdx = (currentIdx + dir + total) % total;
+  updateLightbox();
+}
+function updateLightbox() {
+  const g = galleries[currentKey];
+  document.getElementById('lb-title').textContent = g.title;
+  document.getElementById('lb-img').src = g.files[currentIdx];
+  document.getElementById('lb-counter').textContent = (currentIdx + 1) + ' / ' + g.files.length;
+}
+document.addEventListener('keydown', function(e) {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeGallery();
+  if (e.key === 'ArrowRight') changeSlide(1);
+  if (e.key === 'ArrowLeft') changeSlide(-1);
+});
+const animatedElements = document.querySelectorAll('.service-card, .project-card, .feat, .contact-box, .section-head');
+animatedElements.forEach((el, index) => {
+  el.classList.add('reveal');
+  el.style.transitionDelay = ((index % 3) * 0.1) + 's';
+});
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+animatedElements.forEach(el => revealObserver.observe(el));
+</script>
+</body>
+</html>
