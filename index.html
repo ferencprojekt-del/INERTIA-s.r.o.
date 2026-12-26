@@ -70,13 +70,13 @@
         nav ul {
             display: flex;
             list-style: none;
-            gap: 28px;
+            gap: 24px;
         }
 
         nav a {
             color: var(--primary);
             text-decoration: none;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             font-weight: 600;
             transition: color 0.2s;
         }
@@ -92,7 +92,7 @@
                 linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
             background-size: 30px 30px;
             color: #ffffff;
-            padding: 90px 0;
+            padding: 85px 0;
         }
 
         .hero-tag {
@@ -110,14 +110,14 @@
         }
 
         .hero h1 {
-            font-size: 2.8rem;
+            font-size: 2.7rem;
             line-height: 1.2;
             margin-bottom: 20px;
             max-width: 750px;
         }
 
         .hero p {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             color: #cbd5e1;
             max-width: 650px;
             margin-bottom: 35px;
@@ -139,7 +139,7 @@
         }
 
         section {
-            padding: 80px 0;
+            padding: 75px 0;
             scroll-margin-top: 85px;
         }
 
@@ -152,8 +152,8 @@
         .section-subtitle {
             color: var(--text-muted);
             font-size: 1.05rem;
-            margin-bottom: 45px;
-            max-width: 650px;
+            margin-bottom: 40px;
+            max-width: 680px;
         }
 
         .services-bg {
@@ -166,12 +166,18 @@
             gap: 25px;
         }
 
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 25px;
+        }
+
         .card {
             background: #ffffff;
             border: 1px solid var(--border);
             border-top: 4px solid var(--primary);
             border-radius: 6px;
-            padding: 30px;
+            padding: 28px;
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
@@ -183,7 +189,7 @@
 
         .card h3 {
             font-size: 1.25rem;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             color: var(--primary);
         }
 
@@ -203,9 +209,29 @@
             margin-bottom: 6px;
         }
 
+        .project-badge {
+            display: inline-block;
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .project-meta {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--text-dark);
+        }
+
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 30px;
         }
 
@@ -229,7 +255,7 @@
             background-color: var(--primary);
             color: #ffffff;
             border-radius: 8px;
-            padding: 50px;
+            padding: 48px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 40px;
@@ -243,7 +269,7 @@
 
         .contact-box p {
             color: #cbd5e1;
-            margin-bottom: 25px;
+            margin-bottom: 24px;
         }
 
         .contact-actions {
@@ -269,9 +295,9 @@
         }
 
         .contact-details p {
-            margin-bottom: 12px;
+            margin-bottom: 11px;
             color: #ffffff;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
         }
 
         .contact-details strong {
@@ -293,18 +319,18 @@
             font-size: 0.88rem;
         }
 
-        @media (max-width: 700px) {
+        @media (max-width: 720px) {
             .hero h1 {
                 font-size: 2rem;
             }
             nav ul {
-                gap: 14px;
+                gap: 12px;
             }
             nav a {
-                font-size: 0.85rem;
+                font-size: 0.82rem;
             }
             .logo-img {
-                height: 48px;
+                height: 46px;
             }
             .contact-box {
                 padding: 30px 20px;
@@ -326,6 +352,7 @@
             <nav>
                 <ul>
                     <li><a href="#sluzby">Služby</a></li>
+                    <li><a href="#referencie">Referencie</a></li>
                     <li><a href="#pristup">Prečo my</a></li>
                     <li><a href="#kontakt">Kontakt</a></li>
                 </ul>
@@ -350,17 +377,3 @@
             <div class="grid-3">
                 <div class="card">
                     <h3>Statika stavieb</h3>
-                    <p>Návrh a posúdenie nosných konštrukcií pozemných stavieb podľa platných noriem Eurokód.</p>
-                    <ul>
-                        <li>Statické posudky a výpočty</li>
-                        <li>Dokumentácia pre stavebné povolenie (DSP)</li>
-                        <li>Realizačné projekty (RP)</li>
-                        <li>Posúdenie pri rekonštrukciách a búracích prácach</li>
-                    </ul>
-                </div>
-
-                <div class="card">
-                    <h3>Výkresy výstuže a tvaru</h3>
-                    <p>Detailné spracovanie dielenskej a realizačnej dokumentácie železobetónových konštrukcií.</p>
-                    <ul>
-                        <li>Výkresy tvaru monolitických konštrukcií</li>
