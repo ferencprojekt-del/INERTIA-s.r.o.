@@ -92,8 +92,72 @@ section { padding: 90px 0; scroll-margin-top: 82px; }
 .form-group input, .form-group textarea { width: 100%; padding: 12px 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(11,17,32,0.6); color: #fff; font-family: inherit; font-size: 0.95rem; }
 .form-group textarea { min-height: 105px; resize: vertical; }
 footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 20px; font-size: 0.88rem; }
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+/* Horná lišta priebehu čítania (Scroll Progress Bar) */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #ea580c, #fb923c);
+  z-index: 3000;
+  transition: width 0.1s ease-out;
+}
+
+/* Interaktívne plátno v Hero sekcii */
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+}
+
+/* Moderný Scroll Reveal (kaskádové vysunutie + rozostrenie) */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  filter: blur(4px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* 3D efekt kariet a mikro-interakcie */
+.service-card, .project-card, .feat {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+  transform-style: preserve-3d;
+}
+.service-card:hover, .project-card:hover {
+  border-color: var(--accent);
+}
+.icon-box {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, color 0.3s ease;
+}
+.service-card:hover .icon-box {
+  transform: scale(1.12) rotate(-4deg);
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Plynulý prechod fotiek v Lightboxe */
+.lb-img-wrap img {
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lb-img-wrap img.switching {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
 .lightbox { display: none; position: fixed; inset: 0; background: rgba(7,11,20,0.96); z-index: 2000; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
 .lightbox.open { display: flex; }
 .lb-header { position: absolute; top: 20px; left: 28px; right: 28px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
@@ -350,20 +414,86 @@ footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 
 </div>
 
 <script>
+// 1. Horná lišta priebehu čítania + prvky v úvode
+const progressBar = document.createElement('div');
+progressBar.id = 'scroll-progress';
+document.body.prepend(progressBar);
+
+const heroSection = document.querySelector('.hero');
+const canvas = document.createElement('canvas');
+canvas.id = 'hero-canvas';
+heroSection.prepend(canvas);
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progressBar.style.width = pct + '%';
+});
+
+// 2. Interaktívna statická/uzlová CAD sieť v pozadí úvodu
+const ctx = canvas.getContext('2d');
+let nodes = [];
+function resizeCanvas() {
+  canvas.width = heroSection.offsetWidth;
+  canvas.height = heroSection.offsetHeight;
+  nodes = Array.from({ length: 38 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.45,
+    vy: (Math.random() - 0.5) * 0.45
+  }));
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function drawCADMesh() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let i = 0; i < nodes.length; i++) {
+    const a = nodes[i];
+    a.x += a.vx;
+    a.y += a.vy;
+    if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+    if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+
+    ctx.fillStyle = 'rgba(251, 146, 60, 0.75)';
+    ctx.beginPath();
+    ctx.arc(a.x, a.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    for (let j = i + 1; j < nodes.length; j++) {
+      const b = nodes[j];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (dist < 145) {
+        ctx.strokeStyle = 'rgba(203, 213, 225,' + (1 - dist / 145) * 0.35 + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawCADMesh);
+}
+drawCADMesh();
+
+// 3. Galérie projektov s plynulým prelínaním
 const galleries = {
-eurovea: { title: 'Eurovea Tower, Bratislava', files: ['eurovea-1.jpg','eurovea-2.JPEG','eurovea-3.JPEG','eurovea-4.JPEG','eurovea-5.JPEG','eurovea-6.jpg','eurovea-7.jpg','eurovea-8.jpg'] },
-klingerka: { title: 'Klingerka, Bratislava', files: ['klingerka-1.jpg','klingerka-2.jpg','klingerka-3.jpg','klingerka-4.jpg','klingerka-5.jpg','klingerka-6.jpg','klingerka-7.jpg'] },
-nuppu: { title: 'Obytný súbor NUPPU, Bratislava', files: ['nuppu-1.jpg','nuppu-2.jpg','nuppu-3.jpg','nuppu-4.jpg','nuppu-5.jpg','nuppu-6.jpg','nuppu-7.jpg'] },
-self: { title: 'Selfstorage Bratislava', files: ['self-1.jpg','self-2.jpg','self-3.jpg','self-4.jpg','self-5.jpg'] },
-nemocnica: { title: 'Univerzitná nemocnica sv. Martina – výkresy', files: ['nemocnica-1.png','nemocnica-2.png','nemocnica-3.png'] },
-ruzinov: { title: 'Obytný súbor Nový Ružinov – výkresy', files: ['ruzinov-1.png','ruzinov-2.png','ruzinov-3.png'] }
+  eurovea: { title: 'Eurovea Tower, Bratislava', files: ['eurovea-1.jpg','eurovea-2.JPEG','eurovea-3.JPEG','eurovea-4.JPEG','eurovea-5.JPEG','eurovea-6.jpg','eurovea-7.jpg','eurovea-8.jpg'] },
+  klingerka: { title: 'Klingerka, Bratislava', files: ['klingerka-1.jpg','klingerka-2.jpg','klingerka-3.jpg','klingerka-4.jpg','klingerka-5.jpg','klingerka-6.jpg','klingerka-7.jpg'] },
+  nuppu: { title: 'Obytný súbor NUPPU, Bratislava', files: ['nuppu-1.jpg','nuppu-2.jpg','nuppu-3.jpg','nuppu-4.jpg','nuppu-5.jpg','nuppu-6.jpg','nuppu-7.jpg'] },
+  self: { title: 'Selfstorage Bratislava', files: ['self-1.jpg','self-2.jpg','self-3.jpg','self-4.jpg','self-5.jpg'] },
+  nemocnica: { title: 'Univerzitná nemocnica sv. Martina – výkresy', files: ['nemocnica-1.png','nemocnica-2.png','nemocnica-3.png'] },
+  ruzinov: { title: 'Obytný súbor Nový Ružinov – výkresy', files: ['ruzinov-1.png','ruzinov-2.png','ruzinov-3.png'] }
 };
 let currentKey = '';
 let currentIdx = 0;
+
 function openGallery(key) {
   currentKey = key;
   currentIdx = 0;
-  updateLightbox();
+  updateLightbox(false);
   document.getElementById('lightbox').classList.add('open');
 }
 function closeGallery() {
@@ -372,13 +502,22 @@ function closeGallery() {
 function changeSlide(dir) {
   const total = galleries[currentKey].files.length;
   currentIdx = (currentIdx + dir + total) % total;
-  updateLightbox();
+  updateLightbox(true);
 }
-function updateLightbox() {
+function updateLightbox(animate) {
   const g = galleries[currentKey];
+  const img = document.getElementById('lb-img');
   document.getElementById('lb-title').textContent = g.title;
-  document.getElementById('lb-img').src = g.files[currentIdx];
   document.getElementById('lb-counter').textContent = (currentIdx + 1) + ' / ' + g.files.length;
+  if (animate) {
+    img.classList.add('switching');
+    setTimeout(() => {
+      img.src = g.files[currentIdx];
+      img.onload = () => img.classList.remove('switching');
+    }, 180);
+  } else {
+    img.src = g.files[currentIdx];
+  }
 }
 document.addEventListener('keydown', function(e) {
   if (!document.getElementById('lightbox').classList.contains('open')) return;
@@ -386,10 +525,12 @@ document.addEventListener('keydown', function(e) {
   if (e.key === 'ArrowRight') changeSlide(1);
   if (e.key === 'ArrowLeft') changeSlide(-1);
 });
+
+// 4. Kaskádový Scroll Reveal
 const animatedElements = document.querySelectorAll('.service-card, .project-card, .feat, .contact-box, .section-head');
 animatedElements.forEach((el, index) => {
   el.classList.add('reveal');
-  el.style.transitionDelay = ((index % 3) * 0.1) + 's';
+  el.style.transitionDelay = ((index % 3) * 0.12) + 's';
 });
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -398,8 +539,21 @@ const revealObserver = new IntersectionObserver((entries) => {
       revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.12 });
 animatedElements.forEach(el => revealObserver.observe(el));
+
+// 5. Jemný 3D náklon kariet pri pohybe myši
+document.querySelectorAll('.service-card, .project-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-5px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
 </script>
 </body>
 </html>
