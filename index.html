@@ -92,6 +92,36 @@ section { padding: 90px 0; scroll-margin-top: 82px; }
 .form-group input, .form-group textarea { width: 100%; padding: 12px 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(11,17,32,0.6); color: #fff; font-family: inherit; font-size: 0.95rem; }
 .form-group textarea { min-height: 105px; resize: vertical; }
 footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 20px; font-size: 0.88rem; }
+/* Prepínanie kariet (záložiek) */
+.tab-panel {
+  display: none;
+  animation: tabSwitch 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.tab-panel.active {
+  display: block;
+}
+@keyframes tabSwitch {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+nav a.active-tab {
+  color: var(--accent);
+  position: relative;
+}
+nav a.active-tab:not(.nav-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--accent);
+}
+.nav-cta.active-tab {
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+
 /* Horná lišta priebehu čítania (Scroll Progress Bar) */
 #scroll-progress {
   position: fixed;
@@ -174,26 +204,27 @@ footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 
 
 <header>
 <div class="container nav-bar">
-<a href="#"><img src="logo.png" alt="INERTIA, s.r.o." class="logo-img"></a>
+<a href="#domov" onclick="switchTab('domov'); return false;"><img src="logo.png" alt="INERTIA, s.r.o." class="logo-img"></a>
 <nav>
 <ul>
-<li><a href="#sluzby">Služby</a></li>
-<li><a href="#referencie">Referencie</a></li>
-<li><a href="#preco">Prečo my</a></li>
-<li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+<li><a href="#domov" data-tab="domov" class="active-tab" onclick="switchTab('domov'); return false;">Domov</a></li>
+<li><a href="#sluzby" data-tab="sluzby" onclick="switchTab('sluzby'); return false;">Služby</a></li>
+<li><a href="#referencie" data-tab="referencie" onclick="switchTab('referencie'); return false;">Referencie</a></li>
+<li><a href="#preco" data-tab="preco" onclick="switchTab('preco'); return false;">Prečo my</a></li>
+<li><a href="#kontakt" data-tab="kontakt" class="nav-cta" onclick="switchTab('kontakt'); return false;">Kontakt</a></li>
 </ul>
 </nav>
 </div>
 </header>
 
-<div class="hero">
+<div id="domov" class="hero tab-panel active">
 <div class="container hero-inner">
 <span class="hero-tag">Projekčná kancelária • Statika stavieb</span>
 <h1>Presná statika a realizačné výkresy výstuže pre moderné stavby</h1>
 <p>Navrhujeme bezpečné a hospodárne nosné konštrukcie pozemných aj inžinierskych stavieb. Špecializujeme sa na statické výpočty a detailnú výkresovú dokumentáciu železobetónových konštrukcií.</p>
 <div class="hero-btns">
-<a href="#kontakt" class="btn">Nezáväzný dopyt</a>
-<a href="#referencie" class="btn-ghost">Pozrieť referencie</a>
+<a href="#kontakt" class="btn" onclick="switchTab('kontakt'); return false;">Nezáväzný dopyt</a>
+<a href="#referencie" class="btn-ghost" onclick="switchTab('referencie'); return false;">Pozrieť referencie</a>
 </div>
 <div class="stats-bar">
 <div class="stat-item"><strong>Eurokód</strong><span>Návrh podľa platných STN EN noriem</span></div>
@@ -203,6 +234,7 @@ footer { background: #070b14; color: #94a3b8; text-align: center; padding: 30px 
 </div>
 </div>
 </div>
+
 
 <section id="sluzby" class="bg-subtle">
 <div class="container">
@@ -526,22 +558,6 @@ document.addEventListener('keydown', function(e) {
   if (e.key === 'ArrowLeft') changeSlide(-1);
 });
 
-// 4. Kaskádový Scroll Reveal
-const animatedElements = document.querySelectorAll('.service-card, .project-card, .feat, .contact-box, .section-head');
-animatedElements.forEach((el, index) => {
-  el.classList.add('reveal');
-  el.style.transitionDelay = ((index % 3) * 0.12) + 's';
-});
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-animatedElements.forEach(el => revealObserver.observe(el));
-
 // 5. Jemný 3D náklon kariet pri pohybe myši
 document.querySelectorAll('.service-card, .project-card').forEach(card => {
   card.addEventListener('mousemove', e => {
@@ -554,6 +570,31 @@ document.querySelectorAll('.service-card, .project-card').forEach(card => {
     card.style.transform = '';
   });
 });
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-panel').forEach(panel => {
+    panel.classList.remove('active');
+  });
+  const target = document.getElementById(tabId);
+  if (target) {
+    target.classList.add('active');
+  }
+  document.querySelectorAll('nav a[data-tab]').forEach(link => {
+    link.classList.toggle('active-tab', link.getAttribute('data-tab') === tabId);
+  });
+  if (tabId === 'domov' && typeof resizeCanvas === 'function') {
+    setTimeout(resizeCanvas, 50);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  history.replaceState(null, '', '#' + tabId);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = window.location.hash.replace('#', '');
+  if (hash && document.getElementById(hash)) {
+    switchTab(hash);
+  }
+});
+
 </script>
 </body>
 </html>
