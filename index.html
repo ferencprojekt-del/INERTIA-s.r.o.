@@ -56,8 +56,6 @@ section { padding: 75px 0; scroll-margin-top: 85px; }
 .details strong { color: #fb923c; display: inline-block; width: 130px; }
 .details a { color: #fff; text-decoration: underline; }
 footer { background: #090d16; color: #94a3b8; text-align: center; padding: 24px 20px; font-size: 0.88rem; }
-
-/* Lightbox galéria */
 .lightbox { display: none; position: fixed; inset: 0; background: rgba(9,13,22,0.94); z-index: 2000; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
 .lightbox.open { display: flex; }
 .lb-header { position: absolute; top: 18px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
@@ -68,7 +66,6 @@ footer { background: #090d16; color: #94a3b8; text-align: center; padding: 24px 
 .lb-controls { margin-top: 18px; display: flex; align-items: center; gap: 20px; color: #fff; }
 .lb-nav { background: rgba(255,255,255,0.15); border: none; color: #fff; padding: 10px 18px; border-radius: 4px; cursor: pointer; font-weight: 600; }
 .lb-nav:hover { background: var(--accent); }
-
 @media (max-width: 700px) { .hero h1 { font-size: 1.9rem; } nav ul { gap: 12px; } nav a { font-size: 0.82rem; } .logo-img { height: 46px; } .contact-box { padding: 28px 20px; } .details strong { display: block; } }
 </style>
 </head>
@@ -134,7 +131,6 @@ footer { background: #090d16; color: #94a3b8; text-align: center; padding: 24px 
 </div>
 </div>
 </section>
-
 <section id="referencie">
 <div class="container">
 <h2 class="section-title">Vybrané projekty a referencie</h2>
@@ -158,3 +154,173 @@ footer { background: #090d16; color: #94a3b8; text-align: center; padding: 24px 
 <div class="card">
 <div class="project-cover" onclick="openGallery('klingerka')">
 <img src="klingerka-1.jpg" alt="Klingerka">
+<span class="photo-count">7 fotografií</span>
+</div>
+<div class="card-body">
+<span class="badge">Bratislava | Polyfunkčný komplex</span>
+<h3>Klingerka</h3>
+<p>Architektonicky výrazný 35-podlažný rezidenčný objekt doplnený o modernú administratívnu budovu a parkovací dom so zelenou strechou.</p>
+<div class="meta"><strong>Rozsah:</strong> Statika nosných konštrukcií a realizačná dokumentácia výstuže</div>
+<button class="gallery-btn" onclick="openGallery('klingerka')">Otvoriť galériu (7)</button>
+</div>
+</div>
+
+<div class="card">
+<div class="project-cover" onclick="openGallery('nuppu')">
+<img src="nuppu-1.jpg" alt="Obytný súbor NUPPU">
+<span class="photo-count">7 fotografií</span>
+</div>
+<div class="card-body">
+<span class="badge">Bratislava - Ružinov | Rezidenčná štvrť</span>
+<h3>Obytný súbor NUPPU</h3>
+<p>Rozsiahly moderný rezidenčný projekt v bratislavskom Ružinove pozostávajúci z viacerých bytových domov, podzemných garáží a občianskej vybavenosti.</p>
+<div class="meta"><strong>Rozsah:</strong> Statika stavieb a výkresová dokumentácia výstuže</div>
+<button class="gallery-btn" onclick="openGallery('nuppu')">Otvoriť galériu (7)</button>
+</div>
+</div>
+
+<div class="card">
+<div class="project-cover" onclick="openGallery('self')">
+<img src="self-1.jpg" alt="Selfstorage Bratislava">
+<span class="photo-count">5 fotografií</span>
+</div>
+<div class="card-body">
+<span class="badge">Bratislava | Skladový a logistický objekt</span>
+<h3>Selfstorage Bratislava</h3>
+<p>Moderné skladovacie objekty v Bratislave (lokality Kopčianska a Turbínová) s viacpodlažným konštrukčným riešením skladovacích jednotiek.</p>
+<div class="meta"><strong>Rozsah:</strong> Statický návrh nosných konštrukcií a výkresy výstuže</div>
+<button class="gallery-btn" onclick="openGallery('self')">Otvoriť galériu (5)</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-body">
+<span class="badge">Martin | Zdravotnícka stavba</span>
+<h3>Univerzitná nemocnica sv. Martina</h3>
+<p>Rozsiahly moderný medicínsky komplex s vysokými nárokmi na flexibilitu konštrukčného systému, veľké rozpony a technickú infraštruktúru.</p>
+<div class="meta"><strong>Rozsah:</strong> Projekčná príprava statiky a výkresy tvaru a výstuže</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-body">
+<span class="badge">Bratislava | Rezidenčná štvrť</span>
+<h3>Obytný súbor Nový Ružinov</h3>
+<p>Moderný bytový súbor pozostávajúci z viacerých samostatných objektov (Miranda, Astrid, Aurora) s podzemnými garážami a občianskou vybavenosťou.</p>
+<div class="meta"><strong>Rozsah:</strong> Statické riešenie a výkresová dokumentácia vystuženia</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="preco" class="bg-light">
+<div class="container">
+<h2 class="section-title">Prečo spolupracovať s INERTIA, s.r.o.</h2>
+<p class="section-subtitle">Dôraz kladieme na presnosť výkresov, čitateľnosť pre realizáciu na stavbe a dodržiavanie termínov.</p>
+<div class="features">
+<div class="feat">
+<h4>Prehľadné výkresy</h4>
+<p>Výkresy výstuže spracúvame tak, aby boli na stavbe jednoznačné a minimalizovali chyby pri viazaní ocele.</p>
+</div>
+<div class="feat">
+<h4>Optimalizácia nákladov</h4>
+<p>Navrhujeme konštrukcie bezpečne, no zároveň efektívne z hľadiska spotreby betónu a výstuže.</p>
+</div>
+<div class="feat">
+<h4>Dodržanie termínov</h4>
+<p>Spoľahlivá komunikácia a flexibilita pri zapracovaní zmien počas projekčných prác.</p>
+</div>
+<div class="feat">
+<h4>Moderný softvér</h4>
+<p>Využívame profesionálne výpočtové a CAD/BIM nástroje pre presné modely a výkazy.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="kontakt">
+<div class="container">
+<div class="contact-box">
+<div>
+<h2>Kontaktujte nás</h2>
+<p>Máte rozpracovaný projekt alebo potrebujete vypracovať statiku či výkresy výstuže? Ozvite sa nám a preberieme podklady k vášmu projektu.</p>
+<div class="actions">
+<a href="mailto:ferencprojekt@gmail.com" class="btn">Napísať e-mail</a>
+<a href="tel:+421918103949" class="btn-out">Zavolať</a>
+</div>
+</div>
+<div class="details">
+<p><strong>Obchodné meno:</strong> INERTIA, s.r.o.</p>
+<p><strong>Konateľ:</strong> Ing. Ján Ferenc</p>
+<p><strong>E-mail:</strong> <a href="mailto:ferencprojekt@gmail.com">ferencprojekt@gmail.com</a></p>
+<p><strong>Telefón:</strong> <a href="tel:+421918103949">+421 918 103 949</a></p>
+<p><strong>Sídlo:</strong> Furdekova 1620/6, 851 03 Bratislava - Petržalka</p>
+<p><strong>IČO:</strong> 54 192 641</p>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<p>&copy; 2026 INERTIA, s.r.o. | Furdekova 1620/6, 851 03 Bratislava - Petržalka | IČO: 54 192 641</p>
+</div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeGallery()">
+<div class="lb-header">
+<span class="lb-title" id="lb-title">Galéria</span>
+<button class="lb-close" onclick="closeGallery()">&times;</button>
+</div>
+<div class="lb-img-wrap">
+<img id="lb-img" src="" alt="Fotografia projektu">
+</div>
+<div class="lb-controls">
+<button class="lb-nav" onclick="changeSlide(-1)">&larr; Predchádzajúca</button>
+<span id="lb-counter">1 / 1</span>
+<button class="lb-nav" onclick="changeSlide(1)">Ďalšia &rarr;</button>
+</div>
+</div>
+
+<script>
+const galleries = {
+eurovea: { title: 'Eurovea Tower, Bratislava', files: ['eurovea-1.jpg','eurovea-2.jpg','eurovea-3.jpg','eurovea-4.jpg','eurovea-5.jpg','eurovea-6.jpg','eurovea-7.jpg','eurovea-8.jpg'] },
+klingerka: { title: 'Klingerka, Bratislava', files: ['klingerka-1.jpg','klingerka-2.jpg','klingerka-3.jpg','klingerka-4.jpg','klingerka-5.jpg','klingerka-6.jpg','klingerka-7.jpg'] },
+nuppu: { title: 'Obytný súbor NUPPU, Bratislava', files: ['nuppu-1.jpg','nuppu-2.jpg','nuppu-3.jpg','nuppu-4.jpg','nuppu-5.jpg','nuppu-6.jpg','nuppu-7.jpg'] },
+self: { title: 'Selfstorage Bratislava', files: ['self-1.jpg','self-2.jpg','self-3.jpg','self-4.jpg','self-5.jpg'] }
+};
+let currentKey = '';
+let currentIdx = 0;
+function openGallery(key) {
+currentKey = key;
+currentIdx = 0;
+updateLightbox();
+document.getElementById('lightbox').classList.add('open');
+}
+function closeGallery() {
+document.getElementById('lightbox').classList.remove('open');
+}
+function changeSlide(dir) {
+const total = galleries[currentKey].files.length;
+currentIdx = (currentIdx + dir + total) % total;
+updateLightbox();
+}
+function updateLightbox() {
+const g = galleries[currentKey];
+document.getElementById('lb-title').textContent = g.title;
+document.getElementById('lb-img').src = g.files[currentIdx];
+document.getElementById('lb-counter').textContent = (currentIdx + 1) + ' / ' + g.files.length;
+}
+document.addEventListener('keydown', function(e) {
+if (!document.getElementById('lightbox').classList.contains('open')) return;
+if (e.key === 'Escape') closeGallery();
+if (e.key === 'ArrowRight') changeSlide(1);
+if (e.key === 'ArrowLeft') changeSlide(-1);
+});
+</script>
+
+</body>
+</html>
+
