@@ -417,9 +417,55 @@ nav a.active-tab:not(.nav-cta)::after {
   .grid-2 { grid-template-columns: 1fr; }
 }
 
+.privacy { font-size: 0.82rem; color: #cbd5e1; }
+.privacy summary { cursor: pointer; text-decoration: underline; }
+.privacy p { margin-top: 8px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #fb923c; outline-offset: 2px; }
+.project-cover:focus-visible { outline-offset: -4px; }
+.project-cover:focus-visible::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px #fb923c; }
+/* Menšie logo a zmenšovanie hlavičky */
+.logo-img { height: 64px; transition: height 0.25s ease; }
+.nav-bar { transition: height 0.25s ease; }
+header.compact .nav-bar { height: 66px; }
+header.compact .logo-img { height: 48px; }
+@media (max-width: 768px) { .logo-img { height: 56px; } nav { top: 100%; } }
+/* Kaskádové zobrazenie kariet */
+@keyframes cardIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+.tab-panel.active :is(.service-card, .project-card, .feat) { animation: cardIn 0.55s ease-out backwards; }
+.tab-panel.active :is(.service-card, .project-card, .feat):nth-child(2) { animation-delay: 0.1s; }
+.tab-panel.active :is(.service-card, .project-card, .feat):nth-child(3) { animation-delay: 0.2s; }
+.tab-panel.active :is(.service-card, .project-card, .feat):nth-child(4) { animation-delay: 0.3s; }
+.tab-panel.active :is(.service-card, .project-card, .feat):nth-child(5) { animation-delay: 0.4s; }
+.tab-panel.active :is(.service-card, .project-card, .feat):nth-child(6) { animation-delay: 0.5s; }
+/* Technická mriežka a označenie osí */
+#sluzby, #referencie, #preco { background-image: linear-gradient(rgba(15,23,42,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.045) 1px, transparent 1px); background-size: 40px 40px; }
+.eyebrow[data-axis] { display: flex; align-items: center; gap: 10px; }
+.eyebrow[data-axis]::before { content: attr(data-axis); width: 30px; height: 30px; flex: none; border: 1.5px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: monospace; font-size: 0.9rem; }
+/* Úvodné logo */
+#splash { position: fixed; inset: 0; z-index: 4000; background: #fff; display: flex; align-items: center; justify-content: center; animation: splashOut 0.8s ease 1.2s forwards; }
+#splash img { width: min(360px, 70vw); height: auto; animation: splashLogo 0.8s ease-out both; }
+@keyframes splashLogo { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes splashOut { to { opacity: 0; visibility: hidden; } }
+body:has(#splash) .hero * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  #splash { display: none; }
+  body:has(#splash) .hero * { animation-play-state: running; }
+  .tab-panel.active, .tab-panel.active :is(.service-card, .project-card, .feat) { animation: none; }
+}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img src="logo.png" alt=""></div>
+<script>
+(function () {
+  const splash = document.getElementById('splash');
+  if (location.hash && location.hash !== '#domov') { splash.remove(); return; }
+  const done = () => splash.remove();
+  splash.addEventListener('animationend', e => { if (e.animationName === 'splashOut') done(); });
+  splash.addEventListener('click', done);
+  setTimeout(done, 2500);
+})();
+</script>
 
 <header>
 <div class="container nav-bar">
@@ -505,7 +551,7 @@ nav a.active-tab:not(.nav-cta)::after {
 <section id="sluzby" class="bg-subtle tab-panel">
 <div class="container">
 <div class="section-head">
-<span class="eyebrow">Čomu sa venujeme</span>
+<span class="eyebrow" data-axis="A">Čomu sa venujeme</span>
 <h2 class="section-title">Komplexné statické a projekčné služby</h2>
 <p class="section-subtitle">Zabezpečujeme statickú časť projektovej dokumentácie od úvodnej štúdie až po detailné dielenské výkresy na stavbu.</p>
 </div>
@@ -548,14 +594,14 @@ nav a.active-tab:not(.nav-cta)::after {
 <section id="referencie" class="tab-panel">
 <div class="container">
 <div class="section-head">
-<span class="eyebrow">Portfólio</span>
+<span class="eyebrow" data-axis="B">Portfólio</span>
 <h2 class="section-title">Vybrané projekty a referencie</h2>
 <p class="section-subtitle">Kliknutím na fotografiu alebo tlačidlo otvoríte galériu zo stavby a ukážky výkresovej dokumentácie.</p>
 </div>
 <div class="grid-2">
 
 <div class="project-card">
-<div class="project-cover" onclick="openGallery('eurovea')">
+<div class="project-cover" role="button" tabindex="0" aria-label="Otvoriť galériu: Eurovea Tower" onclick="openGallery('eurovea')">
 <img src="eurovea-1.jpg" alt="Eurovea Tower">
 <span class="photo-pill">8 fotografií</span>
 </div>
@@ -571,7 +617,7 @@ nav a.active-tab:not(.nav-cta)::after {
 </div>
 
 <div class="project-card">
-<div class="project-cover" onclick="openGallery('klingerka')">
+<div class="project-cover" role="button" tabindex="0" aria-label="Otvoriť galériu: Klingerka" onclick="openGallery('klingerka')">
 <img src="klingerka-1.jpg" alt="Klingerka">
 <span class="photo-pill">7 fotografií</span>
 </div>
@@ -587,7 +633,7 @@ nav a.active-tab:not(.nav-cta)::after {
 </div>
 
 <div class="project-card">
-<div class="project-cover" onclick="openGallery('nuppu')">
+<div class="project-cover" role="button" tabindex="0" aria-label="Otvoriť galériu: NUPPU" onclick="openGallery('nuppu')">
 <img src="nuppu-1.jpg" alt="Obytný súbor NUPPU">
 <span class="photo-pill">7 fotografií</span>
 </div>
@@ -603,7 +649,7 @@ nav a.active-tab:not(.nav-cta)::after {
 </div>
 
 <div class="project-card">
-<div class="project-cover" onclick="openGallery('self')">
+<div class="project-cover" role="button" tabindex="0" aria-label="Otvoriť galériu: Selfstorage Bratislava" onclick="openGallery('self')">
 <img src="self-1.jpg" alt="Selfstorage Bratislava">
 <span class="photo-pill">5 fotografií</span>
 </div>
@@ -619,7 +665,7 @@ nav a.active-tab:not(.nav-cta)::after {
 </div>
 
 <div class="project-card">
-<div class="project-cover" onclick="openGallery('nemocnica')">
+<div class="project-cover" role="button" tabindex="0" aria-label="Otvoriť galériu: Univerzitná nemocnica sv. Martina" onclick="openGallery('nemocnica')">
 <img src="nemocnica-1.png" alt="Univerzitná nemocnica sv. Martina">
 <span class="photo-pill">Ukážky výkresov (3)</span>
 </div>
@@ -635,7 +681,7 @@ nav a.active-tab:not(.nav-cta)::after {
 </div>
 
 <div class="project-card">
-<div class="project-cover" onclick="openGallery('ruzinov')">
+<div class="project-cover" role="button" tabindex="0" aria-label="Otvoriť galériu: Nový Ružinov" onclick="openGallery('ruzinov')">
 <img src="ruzinov-1.png" alt="Obytný súbor Nový Ružinov">
 <span class="photo-pill">Ukážky výkresov (3)</span>
 </div>
@@ -657,7 +703,7 @@ nav a.active-tab:not(.nav-cta)::after {
 <section id="preco" class="bg-subtle tab-panel">
 <div class="container">
 <div class="section-head">
-<span class="eyebrow">Prístup k projektom</span>
+<span class="eyebrow" data-axis="C">Prístup k projektom</span>
 <h2 class="section-title">Prečo spolupracovať s INERTIA, s.r.o.</h2>
 <p class="section-subtitle">Dôraz kladieme na presnosť výkresov, čitateľnosť pre realizáciu na stavbe a spoľahlivú komunikáciu.</p>
 </div>
@@ -679,7 +725,7 @@ nav a.active-tab:not(.nav-cta)::after {
 <div class="details">
 <p><strong>Obchodné meno:</strong> INERTIA, s.r.o.</p>
 <p><strong>Konateľ:</strong> Ing. Ján Ferenc</p>
-<p><strong>E-mail:</strong> <a href="mailto:ferencprojekt@gmail.com">ferencprojekt@gmail.com</a></p>
+<p><strong>E-mail:</strong> <a href="mailto:ferenc@inertia.sk">ferenc@inertia.sk</a></p>
 <p><strong>Telefón:</strong> <a href="tel:+421918103949">+421 918 103 949</a></p>
 <p><strong>Sídlo:</strong> Furdekova 1620/6, 851 03 Bratislava - Petržalka</p>
 <p><strong>IČO:</strong> 54 192 641</p>
@@ -689,15 +735,21 @@ nav a.active-tab:not(.nav-cta)::after {
 
 </div>
 
-<form class="contact-form" action="https://formsubmit.co/ferencprojekt@gmail.com" method="POST">
+<form class="contact-form" action="https://formsubmit.co/ferenc@inertia.sk" method="POST">
 <h3>Nezáväzný dopyt</h3>
 <input type="hidden" name="_subject" value="Nový dopyt z webu INERTIA, s.r.o.">
-<input type="hidden" name="_captcha" value="false">
 <div class="form-group"><label for="meno">Meno / Názov firmy *</label><input type="text" id="meno" name="Meno" required placeholder="Napr. Ing. Peter Novák"></div>
 <div class="form-group"><label for="email">Váš e-mail *</label><input type="email" id="email" name="Email" required placeholder="vas@email.sk"></div>
 <div class="form-group"><label for="telefon">Telefónne číslo</label><input type="tel" id="telefon" name="Telefon" placeholder="+421 9XX XXX XXX"></div>
 <div class="form-group"><label for="sprava">Stručný popis projektu *</label><textarea id="sprava" name="Sprava" required placeholder="Typ stavby, lokalita, stupeň dokumentácie..."></textarea></div>
 <button type="submit" class="btn">Odoslať dopyt</button>
+<details class="privacy">
+<summary>Informácie o spracúvaní osobných údajov</summary>
+<p>Prevádzkovateľom je INERTIA, s.r.o., Furdekova 1620/6, 851 03 Bratislava, IČO: 54 192 641, e-mail: ferenc@inertia.sk.</p>
+<p>Údaje z formulára (meno alebo názov firmy, e-mail, telefón a popis projektu) spracúvame na vybavenie vášho dopytu a prípravu ponuky. Právnym základom sú opatrenia pred uzavretím zmluvy na vašu žiadosť (čl. 6 ods. 1 písm. b) GDPR), pri kontaktných osobách firiem náš oprávnený záujem odpovedať na dopyt (čl. 6 ods. 1 písm. f) GDPR).</p>
+<p>Formulár odosiela služba FormSubmit, ktorá údaje spracúva pri ich doručení. Údaje uchovávame len po dobu potrebnú na vybavenie dopytu a splnenie zákonných povinností.</p>
+<p>Máte právo na prístup k údajom, ich opravu, vymazanie, obmedzenie spracúvania, prenosnosť a právo namietať. Sťažnosť môžete podať na Úrad na ochranu osobných údajov SR.</p>
+</details>
 </form>
 </div>
 </div>
@@ -714,8 +766,8 @@ nav a.active-tab:not(.nav-cta)::after {
 <div class="container"><p>&copy; 2026 INERTIA, s.r.o. • Furdekova 1620/6, Bratislava - Petržalka • IČO: 54 192 641</p></div>
 </footer>
 
-<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeGallery()">
-<div class="lb-header"><span class="lb-title" id="lb-title">Galéria</span><button class="lb-close" onclick="closeGallery()">&times;</button></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" onclick="if(event.target===this)closeGallery()">
+<div class="lb-header"><span class="lb-title" id="lb-title">Galéria</span><button class="lb-close" aria-label="Zavrieť galériu" onclick="closeGallery()">&times;</button></div>
 <div class="lb-img-wrap"><img id="lb-img" src="" alt="Fotografia projektu"></div>
 <div class="lb-controls"><button class="lb-nav" onclick="changeSlide(-1)">&larr; Predchádzajúca</button><span id="lb-counter">1 / 1</span><button class="lb-nav" onclick="changeSlide(1)">Ďalšia &rarr;</button></div>
 <div class="lb-thumbs" id="lb-thumbs"></div>
@@ -738,6 +790,13 @@ window.addEventListener('scroll', () => {
   const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
   progressBar.style.width = pct + '%';
 });
+
+// Zmenšenie hlavičky po posunutí
+const siteHeader = document.querySelector('header');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 90) siteHeader.classList.add('compact');
+  else if (window.scrollY < 10) siteHeader.classList.remove('compact');
+}, { passive: true });
 
 // 2. Interaktívna statická/uzlová CAD sieť v pozadí úvodu
 const ctx = canvas.getContext('2d');
@@ -798,14 +857,18 @@ const galleries = {
 let currentKey = '';
 let currentIdx = 0;
 
+let lastFocus = null;
 function openGallery(key) {
+  lastFocus = document.activeElement;
   currentKey = key;
   currentIdx = 0;
   updateLightbox(0);
   document.getElementById('lightbox').classList.add('open');
+  document.querySelector('.lb-close').focus();
 }
 function closeGallery() {
   document.getElementById('lightbox').classList.remove('open');
+  if (lastFocus) lastFocus.focus();
 }
 function changeSlide(dir) {
   const total = galleries[currentKey].files.length;
@@ -819,6 +882,7 @@ function updateLightbox(dir) {
   document.getElementById('lb-counter').textContent = (currentIdx + 1) + ' / ' + g.files.length;
 
   const thumbsBox = document.getElementById('lb-thumbs');
+  const thumbHadFocus = thumbsBox.contains(document.activeElement);
   thumbsBox.innerHTML = '';
   g.files.forEach((file, idx) => {
     const t = document.createElement('img');
@@ -829,7 +893,11 @@ function updateLightbox(dir) {
       currentIdx = idx;
       updateLightbox(step);
     };
+    t.tabIndex = 0;
+    t.setAttribute('role', 'button');
+    t.alt = 'Fotografia ' + (idx + 1);
     thumbsBox.appendChild(t);
+    if (thumbHadFocus && idx === currentIdx) t.focus();
   });
 
   if (!dir) {
@@ -856,7 +924,7 @@ function updateLightbox(dir) {
 }
 
 function copyBillingInfo() {
-  const info = "INERTIA, s.r.o.\nFurdekova 1620/6, 851 03 Bratislava - Petržalka\nIČO: 54 192 641\nKonateľ: Ing. Ján Ferenc\nTel.: +421 918 103 949\nE-mail: ferencprojekt@gmail.com";
+  const info = "INERTIA, s.r.o.\nFurdekova 1620/6, 851 03 Bratislava - Petržalka\nIČO: 54 192 641\nKonateľ: Ing. Ján Ferenc\nTel.: +421 918 103 949\nE-mail: ferenc@inertia.sk";
   navigator.clipboard.writeText(info).then(() => {
     const btn = document.getElementById('copy-billing-btn');
     btn.textContent = 'Skopírované do schránky ✓';
@@ -870,6 +938,20 @@ document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') closeGallery();
   if (e.key === 'ArrowRight') changeSlide(1);
   if (e.key === 'ArrowLeft') changeSlide(-1);
+  if (e.key === 'Tab') {
+    const items = [...this.getElementById('lightbox').querySelectorAll('button, [tabindex="0"]')];
+    const i = items.indexOf(this.activeElement);
+    e.preventDefault();
+    items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+  }
+});
+
+// Otvorenie fotiek klávesami Enter a medzerník
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.project-cover, .lb-thumbs img')) {
+    e.preventDefault();
+    e.target.click();
+  }
 });
 
 // 5. Jemný 3D náklon kariet pri pohybe myši
@@ -884,7 +966,7 @@ document.querySelectorAll('.service-card, .project-card').forEach(card => {
     card.style.transform = '';
   });
 });
-function switchTab(tabId) {
+function switchTab(tabId, addToHistory = true) {
   document.querySelectorAll('.tab-panel').forEach(panel => {
     panel.classList.remove('active');
   });
@@ -899,14 +981,22 @@ function switchTab(tabId) {
     setTimeout(resizeCanvas, 50);
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  history.replaceState(null, '', '#' + tabId);
+  if (addToHistory && location.hash !== '#' + tabId) {
+    history.pushState(null, '', '#' + tabId);
+  }
 }
 
 window.addEventListener('DOMContentLoaded', () => {
   const hash = window.location.hash.replace('#', '');
   if (hash && document.getElementById(hash)) {
-    switchTab(hash);
+    switchTab(hash, false);
   }
+});
+window.addEventListener('popstate', () => {
+  const hash = location.hash.replace('#', '');
+  const panel = hash && document.getElementById(hash);
+  closeGallery();
+  switchTab(panel && panel.classList.contains('tab-panel') ? hash : 'domov', false);
 });
 // Mobilné menu (otvorenie a automatické zavretie po kliknutí na kartu)
 function toggleMobileMenu() {
