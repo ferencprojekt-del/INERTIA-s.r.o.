@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>INERTIA, s.r.o. | Statika stavieb a výkresy výstuže</title>
+<link rel="icon" type="image/png" href="logo.png">
 <meta name="description" content="INERTIA, s.r.o. – projekčná činnosť v stavebníctve. Statika stavieb, statické výpočty podľa Eurokódov a realizačné výkresy tvaru a výstuže železobetónových konštrukcií.">
 <meta name="keywords" content="statika stavieb, výkresy výstuže, statik Bratislava, projekčná činnosť v stavebníctve, výkresy tvaru, INERTIA">
 <meta property="og:title" content="INERTIA, s.r.o. | Statika stavieb a výkresy výstuže">
@@ -206,7 +207,65 @@ nav a.active-tab:not(.nav-cta)::after {
 .lb-close { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; }
 .lb-controls { margin-top: 20px; display: flex; align-items: center; gap: 22px; color: #fff; font-weight: 600; }
 .lb-nav { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-@media (max-width: 768px) { .hero h1 { font-size: 2.1rem; } nav ul { gap: 14px; } nav a { font-size: 0.85rem; } .nav-cta { display: none; } .logo-img { height: 82px; } .contact-box { padding: 30px 20px; } .details strong { display: block; } .grid-2 { grid-template-columns: 1fr; } }
+/* Tlačidlo pre mobilné menu (na počítači skryté) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Interaktívna mapa v kontakte */
+.map-wrap {
+  margin-top: 28px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 25px rgba(11,17,32,0.08);
+  height: 320px;
+}
+.map-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 70px 0 60px; }
+  .hero h1 { font-size: 2.05rem; }
+  .nav-bar { height: 82px; position: relative; }
+  .logo-img { height: 64px; }
+  .menu-toggle { display: flex; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-bottom: 2px solid var(--accent);
+    box-shadow: 0 15px 30px rgba(11,17,32,0.12);
+    padding: 16px 24px 24px;
+  }
+  nav.open { display: block; }
+  nav ul { flex-direction: column; gap: 14px; align-items: stretch; }
+  nav a { display: block; padding: 10px 12px; font-size: 1rem; border-radius: 6px; }
+  nav a:hover, nav a.active-tab { background: var(--bg-subtle); }
+  nav a.active-tab:not(.nav-cta)::after { display: none; }
+  .nav-cta { display: block; text-align: center; }
+  .contact-box { padding: 30px 20px; }
+  .details strong { display: block; margin-bottom: 2px; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -214,6 +273,7 @@ nav a.active-tab:not(.nav-cta)::after {
 <header>
 <div class="container nav-bar">
 <a href="#domov" onclick="switchTab('domov'); return false;"><img src="logo.png" alt="INERTIA, s.r.o." class="logo-img"></a>
+<button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">&#9776;</button>
 <nav>
 <ul>
 <li><a href="#domov" data-tab="domov" class="active-tab" onclick="switchTab('domov'); return false;">Domov</a></li>
@@ -430,7 +490,7 @@ nav a.active-tab:not(.nav-cta)::after {
 <a href="tel:+421918103949" class="btn-ghost">Zavolať: +421 918 103 949</a>
 </div>
 
-<form class="contact-form" action="https://formsubmit.co" method="POST">
+<form class="contact-form" action="https://formsubmit.co/ferencprojekt@gmail.com" method="POST">
 <h3>Nezáväzný dopyt</h3>
 <input type="hidden" name="_subject" value="Nový dopyt z webu INERTIA, s.r.o.">
 <input type="hidden" name="_captcha" value="false">
@@ -441,6 +501,9 @@ nav a.active-tab:not(.nav-cta)::after {
 <button type="submit" class="btn">Odoslať dopyt</button>
 </form>
 </div>
+</div>
+<div class="map-wrap">
+<iframe width="425" height="350" src="https://www.openstreetmap.org/export/embed?bbox=17.12023190220141%2C48.120561178306716%2C17.12088367899203%2C48.122135047608964&amp;layer=mapnik" style="border: 1px solid black"></iframe><br/><small><a href="https://www.openstreetmap.org/#map=19/48.121348/17.120558">Zobraziť väčšiu mapu</a></small>
 </div>
 </section>
 
@@ -617,6 +680,28 @@ window.addEventListener('DOMContentLoaded', () => {
     switchTab(hash);
   }
 });
+// Mobilné menu (otvorenie a automatické zavretie po kliknutí na kartu)
+function toggleMobileMenu() {
+  document.querySelector('nav').classList.toggle('open');
+}
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.querySelector('nav').classList.remove('open');
+  });
+});
+
+// Posúvanie fotiek prstom (Swipe) v galérii na mobile
+let touchStartX = 0;
+const lbWrap = document.querySelector('.lb-img-wrap');
+lbWrap.addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+lbWrap.addEventListener('touchend', e => {
+  const diff = e.changedTouches[0].screenX - touchStartX;
+  if (Math.abs(diff) > 45) {
+    changeSlide(diff < 0 ? 1 : -1);
+  }
+}, { passive: true });
 
 </script>
 </body>
