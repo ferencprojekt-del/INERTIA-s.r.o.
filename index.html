@@ -239,6 +239,82 @@ nav a.active-tab:not(.nav-cta)::after {
   border: 0;
   display: block;
 }
+/* Plávajúce rýchle kontakty vpravo dole */
+.floating-contact {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1500;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 99px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.88rem;
+  box-shadow: 0 8px 20px rgba(11,17,32,0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.fab-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(11,17,32,0.36);
+}
+.fab-whatsapp { background: #16a34a; }
+.fab-call { background: var(--accent); }
+
+/* Tlačidlo kopírovania fakturačných údajov */
+.copy-btn {
+  margin-top: 14px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.copy-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Miniatúry v galérii */
+.lb-thumbs {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: 90vw;
+  padding: 6px;
+}
+.lb-thumbs img {
+  width: 58px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0.45;
+  border: 2px solid transparent;
+  transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
+}
+.lb-thumbs img:hover {
+  opacity: 0.85;
+}
+.lb-thumbs img.active-thumb {
+  opacity: 1;
+  border-color: var(--accent);
+  transform: scale(1.06);
+}
 
 @media (max-width: 768px) {
   .hero { padding: 70px 0 60px; }
@@ -488,8 +564,10 @@ nav a.active-tab:not(.nav-cta)::after {
 <p><strong>Telefón:</strong> <a href="tel:+421918103949">+421 918 103 949</a></p>
 <p><strong>Sídlo:</strong> Furdekova 1620/6, 851 03 Bratislava - Petržalka</p>
 <p><strong>IČO:</strong> 54 192 641</p>
+<button type="button" class="copy-btn" id="copy-billing-btn" onclick="copyBillingInfo()">Kopírovať fakturačné údaje</button>
 </div>
 <a href="tel:+421918103949" class="btn-ghost">Zavolať: +421 918 103 949</a>
+
 </div>
 
 <form class="contact-form" action="https://formsubmit.co/ferencprojekt@gmail.com" method="POST">
@@ -509,6 +587,11 @@ nav a.active-tab:not(.nav-cta)::after {
 </section>
 
 <footer>
+<div class="floating-contact">
+<a href="https://wa.me" target="_blank" rel="noopener" class="fab-btn fab-whatsapp">WhatsApp</a>
+<a href="tel:+421918103949" class="fab-btn fab-call">Zavolať</a>
+</div>
+
 <div class="container"><p>&copy; 2026 INERTIA, s.r.o. • Furdekova 1620/6, Bratislava - Petržalka • IČO: 54 192 641</p></div>
 </footer>
 
@@ -615,6 +698,20 @@ function updateLightbox(dir) {
   document.getElementById('lb-title').textContent = g.title;
   document.getElementById('lb-counter').textContent = (currentIdx + 1) + ' / ' + g.files.length;
 
+  const thumbsBox = document.getElementById('lb-thumbs');
+  thumbsBox.innerHTML = '';
+  g.files.forEach((file, idx) => {
+    const t = document.createElement('img');
+    t.src = file;
+    if (idx === currentIdx) t.classList.add('active-thumb');
+    t.onclick = () => {
+      const step = idx - currentIdx;
+      currentIdx = idx;
+      updateLightbox(step);
+    };
+    thumbsBox.appendChild(t);
+  });
+
   if (!dir) {
     img.src = g.files[currentIdx];
     return;
@@ -637,6 +734,16 @@ function updateLightbox(dir) {
     };
   }, 220);
 }
+
+function copyBillingInfo() {
+  const info = "INERTIA, s.r.o.\nFurdekova 1620/6, 851 03 Bratislava - Petržalka\nIČO: 54 192 641\nKonateľ: Ing. Ján Ferenc\nTel.: +421 918 103 949\nE-mail: ferencprojekt@gmail.com";
+  navigator.clipboard.writeText(info).then(() => {
+    const btn = document.getElementById('copy-billing-btn');
+    btn.textContent = 'Skopírované do schránky ✓';
+    setTimeout(() => { btn.textContent = 'Kopírovať fakturačné údaje'; }, 2500);
+  });
+}
+
 
 document.addEventListener('keydown', function(e) {
   if (!document.getElementById('lightbox').classList.contains('open')) return;
