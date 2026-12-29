@@ -2,6 +2,8 @@
 <html lang="sk">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com; connect-src 'self'; form-action https://formsubmit.co; object-src 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>INERTIA, s.r.o. | Statika stavieb a výkresy výstuže</title>
 <link rel="icon" type="image/png" href="logo.png">
@@ -156,8 +158,8 @@ section { padding: 90px 0; scroll-margin-top: 82px; }
 .contact-box h2 { font-size: 2rem; margin-bottom: 14px; }
 .contact-box > div > p { color: #cbd5e1; margin-bottom: 24px; }
 .details { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 24px; margin-bottom: 20px; }
-.details p { margin-bottom: 10px; color: #f8fafc; font-size: 0.94rem; display: flex; align-items: flex-start; gap: 8px; }
-.details strong { color: #fb923c; width: 130px; flex-shrink: 0; }
+.details p { margin-bottom: 10px; color: #f8fafc; font-size: 0.94rem; }
+.details strong { color: #fb923c; display: inline-block; width: 130px; }
 .details a { color: #fff; text-decoration: underline; }
 .contact-form { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 15px; }
 .contact-form h3 { font-size: 1.25rem; color: #fff; }
@@ -820,13 +822,13 @@ body:has(#splash) .hero * { animation-play-state: paused; }
 <h2>Máte rozpracovaný projekt?</h2>
 <p>Potrebujete vypracovať statiku stavby alebo realizačné výkresy výstuže? Ozvite sa nám telefonicky alebo cez kontaktný formulár.</p>
 <div class="details">
-  <p><strong>Obchodné meno:</strong> <span>INERTIA, s.r.o.</span></p>
-  <p><strong>Konateľ:</strong> <span>Ing. Ján Ferenc</span></p>
-  <p><strong>E-mail:</strong> <span><a href="mailto:ferenc@inertia.sk">ferenc@inertia.sk</a></span></p>
-  <p><strong>Telefón:</strong> <span><a href="tel:+421918103949">+421 918 103 949</a></span></p>
-  <p><strong>Sídlo:</strong> <span>Furdekova 1620/6, 851 03 Bratislava - Petržalka</span></p>
-  <p><strong>IČO:</strong> <span>54 192 641</span></p>
-  <button type="button" class="copy-btn" id="copy-billing-btn" onclick="copyBillingInfo()">Kopírovať fakturačné údaje</button>
+<p><strong>Obchodné meno:</strong> INERTIA, s.r.o.</p>
+<p><strong>Konateľ:</strong> Ing. Ján Ferenc</p>
+<p><strong>E-mail:</strong> <a href="mailto:ferenc@inertia.sk">ferenc@inertia.sk</a></p>
+<p><strong>Telefón:</strong> <a href="tel:+421918103949">+421 918 103 949</a></p>
+<p><strong>Sídlo:</strong> Furdekova 1620/6, 851 03 Bratislava - Petržalka</p>
+<p><strong>IČO:</strong> 54 192 641</p>
+<button type="button" class="copy-btn" id="copy-billing-btn" onclick="copyBillingInfo()">Kopírovať fakturačné údaje</button>
 </div>
 <a href="tel:+421918103949" class="btn-ghost">Zavolať: +421 918 103 949</a>
 
@@ -835,11 +837,12 @@ body:has(#splash) .hero * { animation-play-state: paused; }
 
 <form class="contact-form" action="https://formsubmit.co/ferenc@inertia.sk" method="POST" enctype="multipart/form-data">
 <h3>Nezáväzný dopyt</h3>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
 <input type="hidden" name="_subject" value="Nový dopyt z webu INERTIA, s.r.o.">
-<div class="form-group"><label for="meno">Meno / Názov firmy *</label><input type="text" id="meno" name="Meno" required placeholder="Napr. Ing. Peter Novák"></div>
-<div class="form-group"><label for="email">Váš e-mail *</label><input type="email" id="email" name="Email" required placeholder="vas@email.sk"></div>
-<div class="form-group"><label for="telefon">Telefónne číslo</label><input type="tel" id="telefon" name="Telefon" placeholder="+421 9XX XXX XXX"></div>
-<div class="form-group"><label for="sprava">Stručný popis projektu *</label><textarea id="sprava" name="Sprava" required placeholder="Typ stavby, lokalita, stupeň dokumentácie..."></textarea></div>
+<div class="form-group"><label for="meno">Meno / Názov firmy *</label><input type="text" id="meno" name="Meno" maxlength="120" required placeholder="Napr. Ing. Peter Novák"></div>
+<div class="form-group"><label for="email">Váš e-mail *</label><input type="email" id="email" name="Email" maxlength="160" required placeholder="vas@email.sk"></div>
+<div class="form-group"><label for="telefon">Telefónne číslo</label><input type="tel" id="telefon" name="Telefon" maxlength="30" placeholder="+421 9XX XXX XXX"></div>
+<div class="form-group"><label for="sprava">Stručný popis projektu *</label><textarea id="sprava" name="Sprava" maxlength="3000" required placeholder="Typ stavby, lokalita, stupeň dokumentácie..."></textarea></div>
 <div class="form-group"><label for="priloha">Príloha (nepovinné)</label><input type="file" id="priloha" name="attachment" accept=".pdf,.jpg,.jpeg,.png,.dwg,.dxf,.zip" aria-describedby="priloha-info"><small id="priloha-info">PDF, JPG, PNG, DWG, DXF alebo ZIP, najviac 10 MB. Viac súborov zabaľte do ZIP.</small></div>
 <button type="submit" class="btn">Odoslať dopyt</button>
 <details class="privacy">
@@ -858,7 +861,7 @@ body:has(#splash) .hero * { animation-play-state: paused; }
 
 <footer>
 <div class="floating-contact">
-<a href="https://wa.me/421918103949" target="_blank" rel="noopener" class="fab-btn fab-whatsapp">WhatsApp</a>
+<a href="https://wa.me/421918103949" target="_blank" rel="noopener noreferrer" class="fab-btn fab-whatsapp">WhatsApp</a>
 <a href="tel:+421918103949" class="fab-btn fab-call">Zavolať</a>
 </div>
 
