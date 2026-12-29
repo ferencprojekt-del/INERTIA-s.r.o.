@@ -452,6 +452,8 @@ body:has(#splash) .hero * { animation-play-state: paused; }
   body:has(#splash) .hero * { animation-play-state: running; }
   .tab-panel.active, .tab-panel.active :is(.service-card, .project-card, .feat) { animation: none; }
 }
+.tab-panel.active .project-card:nth-child(7) { animation-delay: 0.6s; }
+.tab-panel.active .project-card:nth-child(8) { animation-delay: 0.7s; }
 </style>
 </head>
 <body>
@@ -696,6 +698,33 @@ body:has(#splash) .hero * { animation-play-state: paused; }
 </div>
 </div>
 
+<div class="project-card">
+<div class="project-cover" style="cursor:default">
+<img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20250%22%3E%3Crect%20width%3D%22400%22%20height%3D%22250%22%20fill%3D%22%230f172a%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e2e8f0%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M45%2070h85v110H45zM158%2070h85v110h-85zM271%2070h85v110h-85z%22/%3E%3C/g%3E%3Cpath%20d%3D%22M30%20195h340%22%20stroke%3D%22%23fb923c%22%20stroke-width%3D%223%22/%3E%3Cg%20fill%3D%22%23fb923c%22%20font-family%3D%22monospace%22%20font-size%3D%2234%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%2287%22%20y%3D%22137%22%3EA%3C/text%3E%3Ctext%20x%3D%22200%22%20y%3D%22137%22%3EB%3C/text%3E%3Ctext%20x%3D%22313%22%20y%3D%22137%22%3EC%3C/text%3E%3C/g%3E%3Ctext%20x%3D%22200%22%20y%3D%22228%22%20fill%3D%22%2394a3b8%22%20font-family%3D%22monospace%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%3Eilustra%C4%8Dn%C3%A1%20sch%C3%A9ma%3C/text%3E%3C/svg%3E" alt="Ilustračná schéma bytového domu s časťami A, B, C">
+</div>
+<div class="project-body">
+<span class="loc-tag">Praha 5 – Zličín • Bytový dom</span>
+<h3>Bytový dom ABC Na Radosti III</h3>
+<p>Bytový dom s časťami A, B a C. Stavebno-konštrukčné riešenie, dokumentácia pre zhotoviteľa (06/2026).</p>
+<div class="project-footer">
+<div class="scope-text"><strong>Rozsah prác:</strong> Výkres výstuže stien 1. NP (časť A), vypracoval Ing. Ján Ferenc pre STATIKON Solutions s.r.o.</div>
+</div>
+</div>
+</div>
+
+<div class="project-card">
+<div class="project-cover" role="button" tabindex="0" aria-label="Otvoriť galériu: Mišovická" onclick="openGallery('misovicka')">
+<img src="miš-2.png" alt="Projekt Mišovická">
+<span class="photo-pill">5 fotografií</span>
+</div>
+<div class="project-body">
+<h3>Projekt Mišovická</h3>
+<div class="project-footer">
+<button class="gallery-btn" onclick="openGallery('misovicka')">Otvoriť galériu (5)</button>
+</div>
+</div>
+</div>
+
 </div>
 </div>
 </section>
@@ -852,7 +881,8 @@ const galleries = {
   nuppu: { title: 'Obytný súbor NUPPU, Bratislava', files: ['nuppu-1.jpg','nuppu-2.jpg','nuppu-3.jpg','nuppu-4.jpg','nuppu-5.jpg','nuppu-6.jpg','nuppu-7.jpg','nuppu-8.png'] },
   self: { title: 'Selfstorage Bratislava', files: ['self-1.jpg','self-2.jpg','self-3.jpg','self-4.jpg','self-5.jpg','self-6.jpg'] },
   nemocnica: { title: 'Univerzitná nemocnica sv. Martina – výkresy', files: ['nemocnica-1.png','nemocnica-2.png','nemocnica-3.png'] },
-  ruzinov: { title: 'Obytný súbor Nový Ružinov – výkresy', files: ['ruzinov-1.png','ruzinov-2.png','ruzinov-3.png'] }
+  ruzinov: { title: 'Obytný súbor Nový Ružinov – výkresy', files: ['ruzinov-1.png','ruzinov-2.png','ruzinov-3.png'] },
+  misovicka: { title: 'Projekt Mišovická', files: ['miš-2.png','miš-3.png','miš-4.png','miš-5.png','miš-6.png'] }
 };
 let currentKey = '';
 let currentIdx = 0;
