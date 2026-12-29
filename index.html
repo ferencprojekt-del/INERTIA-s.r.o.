@@ -453,6 +453,56 @@ body:has(#splash) .hero * { animation-play-state: paused; }
   .tab-panel.active, .tab-panel.active :is(.service-card, .project-card, .feat) { animation: none; }
 }
 .tab-panel.active .project-card:nth-child(7) { animation-delay: 0.6s; }
+/* ===== Grafika v štýle výkresu (celý blok možno zmazať a vrátiť pôvodný vzhľad) ===== */
+:root { --primary: #10263f; --accent: #e45a0c; --bg-subtle: #f3f6f9; --border: #cfd9e4; --ink: #10263f; }
+.hero, .contact-box { background-color: #10263f; background-image: linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
+.hero::before { display: none; }
+.hero h1 { font-size: clamp(2.1rem, 3.8vw, 3rem); letter-spacing: -0.02em; }
+.hero-tag, .btn, .btn-ghost, .nav-cta, .gallery-btn, .photo-pill { border-radius: 2px !important; }
+.hero-tag { text-transform: none; }
+.cad-blueprint { border-radius: 2px; background: rgba(8,24,43,0.8); border: 1px solid rgba(255,255,255,0.55); outline: 1px solid rgba(255,255,255,0.18); outline-offset: 6px; }
+.stats-bar { gap: 0; padding-top: 0; border: 1px solid rgba(255,255,255,0.35); }
+.stat-item { padding: 18px 20px; border-right: 1px solid rgba(255,255,255,0.2); }
+.stat-item:last-child { border-right: 0; }
+.section-title { position: relative; display: inline-block; padding-bottom: 18px; letter-spacing: -0.01em; }
+.section-title::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 11px; background: linear-gradient(var(--accent), var(--accent)) left center / 1px 11px no-repeat, linear-gradient(var(--accent), var(--accent)) right center / 1px 11px no-repeat, linear-gradient(var(--accent), var(--accent)) center / 100% 1px no-repeat; }
+.section-head .section-subtitle { display: block; margin-top: 6px; }
+.service-card, .project-card, .feat { border-radius: 2px; border-color: #b9c7d6; box-shadow: none; }
+.service-card, .feat { border-top: 3px solid var(--ink); }
+.service-card:hover, .project-card:hover { border-color: var(--ink); box-shadow: 8px 8px 0 rgba(16,38,63,0.1); }
+.icon-box { background: transparent; border: 1.5px solid var(--accent); border-radius: 50%; font-size: 1rem; }
+.project-cover { height: 270px; border-bottom: 1px solid #b9c7d6; }
+.loc-tag { text-transform: none; font-size: 0.86rem; }
+.project-footer { margin-left: -28px; margin-right: -28px; margin-bottom: -28px; padding: 18px 28px 22px; background: var(--bg-subtle); border-top: 1px solid #b9c7d6; }
+.gallery-btn { background: #fff; border-color: var(--ink); }
+.contact-box { border-radius: 2px; }
+.details, .contact-form { border-radius: 2px; }
+@media (max-width: 600px) { .stat-item { border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.2); } .stat-item:last-child { border-bottom: 0; } }
+.cad-slide { display: none; }
+.cad-slide.on { display: block; animation: cadIn 0.5s ease; }
+@keyframes cadIn { from { opacity: 0; } to { opacity: 1; } }
+.cad-slide .d { stroke-dasharray: 1 1; animation: cadDraw 1.4s ease both; }
+.cad-slide .f { animation: cadIn 0.6s ease both; }
+@keyframes cadDraw { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+.cad-controls { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 10px; }
+.cad-dot { width: 24px; height: 24px; background: none; border: 0; cursor: pointer; }
+.cad-dot::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: #64748b; }
+.cad-dot[aria-current="true"]::before { background: #fb923c; }
+.cad-pause { margin-left: 10px; background: none; border: 1px solid #64748b; color: #cbd5e1; font-size: 0.75rem; padding: 3px 8px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .cad-blueprint * { animation: none !important; stroke-dashoffset: 0 !important; transform: none; } .cad-pause { display: none; } }
+/* Prechod medzi kartami: odkrytie zľava s oranžovou čiarou */
+@media (prefers-reduced-motion: no-preference) {
+  .tab-panel.active { animation: tabReveal 0.65s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+  .tab-sweep { position: fixed; top: 0; bottom: 0; left: 0; width: 3px; background: var(--accent); box-shadow: 0 0 18px var(--accent); z-index: 999; pointer-events: none; animation: tabSweep 0.65s cubic-bezier(0.65, 0, 0.35, 1) both; }
+}
+@keyframes tabReveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tabSweep { from { transform: translateX(0); opacity: 1; } 90% { opacity: 1; } to { transform: translateX(100vw); opacity: 0; } }
+/* Viditeľný vodoznak loga */
+.hero::after { display: none; }
+.hero { padding-top: 56px; }
+.watermark { display: block; width: min(300px, 70%); height: auto; max-height: 190px; object-fit: contain; margin: 0 auto 24px; filter: brightness(0) invert(1); opacity: 0.4; pointer-events: none; }
+.watermark-contact { margin: 36px auto 0; }
+@media (max-width: 900px) { .hero-side .watermark { max-height: 110px; } }
 </style>
 </head>
 <body>
@@ -497,7 +547,10 @@ body:has(#splash) .hero * { animation-play-state: paused; }
 </div>
 </div>
 
-<div class="cad-blueprint" aria-hidden="true">
+<div class="hero-side">
+<img class="watermark" src="logo.png" alt="">
+<div class="cad-blueprint">
+<div class="cad-slide on">
 <div class="cad-header">
 <span>REZ A-A • M 1:10</span>
 <span>C30/37 • B500B</span>
@@ -537,13 +590,32 @@ body:has(#splash) .hero * { animation-play-state: paused; }
   <text class="cad-label" x="272" y="129" fill="#94a3b8" font-family="monospace" font-size="11">400</text>
 </svg>
 </div>
+<div class="cad-slide">
+<div class="cad-header"><span>REZ B-B • M 1:10</span><span>Trám 300 × 500</span></div>
+<svg class="cad-svg" viewBox="0 0 320 270" fill="none" aria-hidden="true"><path class="d" pathLength="1" d="M105 30H215V220H105Z" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" style="animation-delay:0s"/><path class="d" pathLength="1" d="M119 44H201V206H119Z" stroke="#ea580c" stroke-width="3" stroke-linecap="round" style="animation-delay:0.8s"/><circle class="f" cx="130" cy="194" r="6" fill="#fb923c" style="animation-delay:1.6s"/><circle class="f" cx="150" cy="194" r="6" fill="#fb923c" style="animation-delay:1.75s"/><circle class="f" cx="170" cy="194" r="6" fill="#fb923c" style="animation-delay:1.9000000000000001s"/><circle class="f" cx="190" cy="194" r="6" fill="#fb923c" style="animation-delay:2.05s"/><circle class="f" cx="130" cy="55" r="4" fill="#fb923c" style="animation-delay:2.2s"/><circle class="f" cx="190" cy="55" r="4" fill="#fb923c" style="animation-delay:2.35s"/><path class="d" pathLength="1" d="M105 238H215M105 232v12M215 232v12M88 30V220M82 30h12M82 220h12" stroke="#64748b" stroke-width="1.2" stroke-linecap="round" style="animation-delay:1.4s"/><path class="d" pathLength="1" d="M190 194L232 170H290" stroke="#ea580c" stroke-width="1.3" stroke-linecap="round" style="animation-delay:2s"/><path class="d" pathLength="1" d="M190 55L232 35H290" stroke="#ea580c" stroke-width="1.3" stroke-linecap="round" style="animation-delay:2s"/><text class="f" x="240" y="165" fill="#fb923c" font-family="monospace" font-size="11" style="animation-delay:2.4s">4x Ø20</text><text class="f" x="240" y="30" fill="#fb923c" font-family="monospace" font-size="11" style="animation-delay:2.4s">2x Ø12</text><text class="f" x="240" y="105" fill="#ea580c" font-family="monospace" font-size="11" style="animation-delay:2.4s">Ø8 / 200</text><text class="f" x="148" y="256" fill="#94a3b8" font-family="monospace" font-size="11" style="animation-delay:2.4s">300</text><text class="f" x="50" y="129" fill="#94a3b8" font-family="monospace" font-size="11" style="animation-delay:2.4s">500</text></svg>
+</div>
+<div class="cad-slide">
+<div class="cad-header"><span>PÔDORYS • M 1:50</span><span>Výstuž dosky</span></div>
+<svg class="cad-svg" viewBox="0 0 320 270" fill="none" aria-hidden="true"><path class="d" pathLength="1" d="M40 30H280V220H40Z" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" style="animation-delay:0s"/><path class="d" pathLength="1" d="M56 36V214" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" style="animation-delay:0.6s"/><path class="d" pathLength="1" d="M75 36V214" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" style="animation-delay:0.69s"/><path class="d" pathLength="1" d="M94 36V214" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" style="animation-delay:0.78s"/><path class="d" pathLength="1" d="M113 36V214" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" style="animation-delay:0.87s"/><path class="d" pathLength="1" d="M132 36V214" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" style="animation-delay:0.96s"/><path class="d" pathLength="1" d="M151 36V214" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" style="animation-delay:1.0499999999999998s"/><path class="d" pathLength="1" d="M170 36V214" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" style="animation-delay:1.1400000000000001s"/><path class="d" pathLength="1" d="M189 36V214" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" style="animation-delay:1.23s"/><path class="d" pathLength="1" d="M208 36V214" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" style="animation-delay:1.3199999999999998s"/><path class="d" pathLength="1" d="M227 36V214" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" style="animation-delay:1.41s"/><path class="d" pathLength="1" d="M246 36V214" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" style="animation-delay:1.5s"/><path class="d" pathLength="1" d="M265 36V214" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" style="animation-delay:1.5899999999999999s"/><path class="d" pathLength="1" d="M46 48H274" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" style="animation-delay:1.8s"/><path class="d" pathLength="1" d="M46 67H274" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" style="animation-delay:1.9000000000000001s"/><path class="d" pathLength="1" d="M46 86H274" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" style="animation-delay:2.0s"/><path class="d" pathLength="1" d="M46 105H274" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" style="animation-delay:2.1s"/><path class="d" pathLength="1" d="M46 124H274" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" style="animation-delay:2.2s"/><path class="d" pathLength="1" d="M46 143H274" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" style="animation-delay:2.3s"/><path class="d" pathLength="1" d="M46 162H274" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" style="animation-delay:2.4000000000000004s"/><path class="d" pathLength="1" d="M46 181H274" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" style="animation-delay:2.5s"/><path class="d" pathLength="1" d="M46 200H274" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" style="animation-delay:2.6s"/><rect class="f" x="33" y="23" width="14" height="14" fill="#cbd5e1" style="animation-delay:.4s"/><rect class="f" x="33" y="213" width="14" height="14" fill="#cbd5e1" style="animation-delay:.4s"/><rect class="f" x="273" y="23" width="14" height="14" fill="#cbd5e1" style="animation-delay:.4s"/><rect class="f" x="273" y="213" width="14" height="14" fill="#cbd5e1" style="animation-delay:.4s"/><text class="f" x="40" y="246" fill="#fb923c" font-family="monospace" font-size="11" style="animation-delay:3s">Ø10 / 150 v oboch smeroch</text></svg>
+</div>
+<div class="cad-slide">
+<div class="cad-header"><span>STATICKÁ SCHÉMA</span><span>Priebeh momentu</span></div>
+<svg class="cad-svg" viewBox="0 0 320 270" fill="none" aria-hidden="true"><path class="d" pathLength="1" d="M40 70H280" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round" style="animation-delay:0s"/><path class="d" pathLength="1" d="M40 73l-10 18h20zM280 73l-10 18h20z" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" style="animation-delay:0.4s"/><path class="d" pathLength="1" d="M40 35H280" stroke="#64748b" stroke-width="1.2" stroke-linecap="round" style="animation-delay:0.8s"/><path class="d" pathLength="1" d="M40 35V63m-4 -7l4 7l4 -7" stroke="#ea580c" stroke-width="1.4" stroke-linecap="round" style="animation-delay:1.0s"/><path class="d" pathLength="1" d="M70 35V63m-4 -7l4 7l4 -7" stroke="#ea580c" stroke-width="1.4" stroke-linecap="round" style="animation-delay:1.08s"/><path class="d" pathLength="1" d="M100 35V63m-4 -7l4 7l4 -7" stroke="#ea580c" stroke-width="1.4" stroke-linecap="round" style="animation-delay:1.16s"/><path class="d" pathLength="1" d="M130 35V63m-4 -7l4 7l4 -7" stroke="#ea580c" stroke-width="1.4" stroke-linecap="round" style="animation-delay:1.24s"/><path class="d" pathLength="1" d="M160 35V63m-4 -7l4 7l4 -7" stroke="#ea580c" stroke-width="1.4" stroke-linecap="round" style="animation-delay:1.32s"/><path class="d" pathLength="1" d="M190 35V63m-4 -7l4 7l4 -7" stroke="#ea580c" stroke-width="1.4" stroke-linecap="round" style="animation-delay:1.4s"/><path class="d" pathLength="1" d="M220 35V63m-4 -7l4 7l4 -7" stroke="#ea580c" stroke-width="1.4" stroke-linecap="round" style="animation-delay:1.48s"/><path class="d" pathLength="1" d="M250 35V63m-4 -7l4 7l4 -7" stroke="#ea580c" stroke-width="1.4" stroke-linecap="round" style="animation-delay:1.56s"/><path class="d" pathLength="1" d="M280 35V63m-4 -7l4 7l4 -7" stroke="#ea580c" stroke-width="1.4" stroke-linecap="round" style="animation-delay:1.6400000000000001s"/><path class="d" pathLength="1" d="M40 130H280" stroke="#64748b" stroke-width="1.2" stroke-linecap="round" style="animation-delay:1.6s"/><path class="d" pathLength="1" d="M40 130Q160 298 280 130" stroke="#ea580c" stroke-width="3" stroke-linecap="round" style="animation-delay:2s"/><path class="d" pathLength="1" d="M70 130V166" stroke="#ea580c" stroke-width="1" stroke-linecap="round" style="animation-delay:2.6s"/><path class="d" pathLength="1" d="M100 130V193" stroke="#ea580c" stroke-width="1" stroke-linecap="round" style="animation-delay:2.68s"/><path class="d" pathLength="1" d="M130 130V208" stroke="#ea580c" stroke-width="1" stroke-linecap="round" style="animation-delay:2.7600000000000002s"/><path class="d" pathLength="1" d="M160 130V214" stroke="#ea580c" stroke-width="1" stroke-linecap="round" style="animation-delay:2.84s"/><path class="d" pathLength="1" d="M190 130V208" stroke="#ea580c" stroke-width="1" stroke-linecap="round" style="animation-delay:2.92s"/><path class="d" pathLength="1" d="M220 130V193" stroke="#ea580c" stroke-width="1" stroke-linecap="round" style="animation-delay:3.0s"/><path class="d" pathLength="1" d="M250 130V166" stroke="#ea580c" stroke-width="1" stroke-linecap="round" style="animation-delay:3.08s"/><text class="f" x="154" y="27" fill="#fb923c" font-family="monospace" font-size="11" style="animation-delay:1.4s">q</text><text class="f" x="128" y="235" fill="#fb923c" font-family="monospace" font-size="11" style="animation-delay:3.2s">M = qL² / 8</text><text class="f" x="156" y="112" fill="#94a3b8" font-family="monospace" font-size="11" style="animation-delay:2.4s">L</text></svg>
+</div>
+<div class="cad-slide">
+<div class="cad-header"><span>REZ OBJEKTOM</span><span>Nosná konštrukcia</span></div>
+<svg class="cad-svg" viewBox="0 0 320 270" fill="none" aria-hidden="true"><path class="d" pathLength="1" d="M30 215H290" stroke="#64748b" stroke-width="2" stroke-linecap="round" style="animation-delay:0s"/><path class="d" pathLength="1" d="M80 215V183" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.3s"/><path class="d" pathLength="1" d="M133 215V183" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.3s"/><path class="d" pathLength="1" d="M187 215V183" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.3s"/><path class="d" pathLength="1" d="M240 215V183" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.3s"/><path class="d" pathLength="1" d="M72 183H248" stroke="#ea580c" stroke-width="4" stroke-linecap="round" style="animation-delay:0.55s"/><path class="d" pathLength="1" d="M80 183V151" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.8s"/><path class="d" pathLength="1" d="M133 183V151" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.8s"/><path class="d" pathLength="1" d="M187 183V151" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.8s"/><path class="d" pathLength="1" d="M240 183V151" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.8s"/><path class="d" pathLength="1" d="M72 151H248" stroke="#ea580c" stroke-width="4" stroke-linecap="round" style="animation-delay:1.05s"/><path class="d" pathLength="1" d="M80 151V119" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.3s"/><path class="d" pathLength="1" d="M133 151V119" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.3s"/><path class="d" pathLength="1" d="M187 151V119" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.3s"/><path class="d" pathLength="1" d="M240 151V119" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.3s"/><path class="d" pathLength="1" d="M72 119H248" stroke="#ea580c" stroke-width="4" stroke-linecap="round" style="animation-delay:1.55s"/><path class="d" pathLength="1" d="M80 119V87" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.8s"/><path class="d" pathLength="1" d="M133 119V87" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.8s"/><path class="d" pathLength="1" d="M187 119V87" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.8s"/><path class="d" pathLength="1" d="M240 119V87" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.8s"/><path class="d" pathLength="1" d="M72 87H248" stroke="#ea580c" stroke-width="4" stroke-linecap="round" style="animation-delay:2.05s"/><path class="d" pathLength="1" d="M80 87V55" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:2.3s"/><path class="d" pathLength="1" d="M133 87V55" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:2.3s"/><path class="d" pathLength="1" d="M187 87V55" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:2.3s"/><path class="d" pathLength="1" d="M240 87V55" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:2.3s"/><path class="d" pathLength="1" d="M72 55H248" stroke="#ea580c" stroke-width="4" stroke-linecap="round" style="animation-delay:2.55s"/><path class="d" pathLength="1" d="M133 55V30H187V55" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" style="animation-delay:3s"/><path class="d" pathLength="1" d="M265 215V55M259 215h12M259 55h12" stroke="#64748b" stroke-width="1.2" stroke-linecap="round" style="animation-delay:3s"/><text class="f" x="272" y="138" fill="#94a3b8" font-family="monospace" font-size="11" style="animation-delay:3.3s">5 NP</text><text class="f" x="112" y="240" fill="#fb923c" font-family="monospace" font-size="11" style="animation-delay:3.3s">monolitický ŽB skelet</text></svg>
+</div>
+<div class="cad-controls"><button type="button" class="cad-dot" aria-label="Výkres 1"></button><button type="button" class="cad-dot" aria-label="Výkres 2"></button><button type="button" class="cad-dot" aria-label="Výkres 3"></button><button type="button" class="cad-dot" aria-label="Výkres 4"></button><button type="button" class="cad-dot" aria-label="Výkres 5"></button><button type="button" class="cad-pause">Pozastaviť</button></div>
+</div>
+</div>
 </div>
 
 <div class="stats-bar">
-<div class="stat-item"><strong>Eurokód</strong><span>Návrh podľa platných STN EN noriem</span></div>
+<div class="stat-item"><strong>Eurokód</strong><span>Návrh podľa platných noriem STN EN a ČSN EN</span></div>
 <div class="stat-item"><strong>DSP / RP</strong><span>Kompletné stupne dokumentácie</span></div>
 <div class="stat-item"><strong>Do 168 m</strong><span>Skúsenosti aj s výškovými budovami</span></div>
-<div class="stat-item"><strong>SR/CZ</strong><span>Projekčná činnosť a autorský dozor</span></div>
+<div class="stat-item"><strong>SR a ČR</strong><span>Projekčná činnosť a autorský dozor</span></div>
 </div>
 </div>
 </div>
@@ -750,6 +822,7 @@ body:has(#splash) .hero * { animation-play-state: paused; }
 </div>
 <a href="tel:+421918103949" class="btn-ghost">Zavolať: +421 918 103 949</a>
 
+<img class="watermark watermark-contact" src="logo.png" alt="">
 </div>
 
 <form class="contact-form" action="https://formsubmit.co/ferenc@inertia.sk" method="POST">
@@ -1039,6 +1112,43 @@ lbWrap.addEventListener('touchend', e => {
   }
 }, { passive: true });
 
+</script>
+<script>
+(function () {
+  const slides = document.querySelectorAll('.cad-slide'), dots = document.querySelectorAll('.cad-dot');
+  const pause = document.querySelector('.cad-pause');
+  let i = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, timer;
+  function show(n) {
+    i = n;
+    slides.forEach((el, k) => el.classList.toggle('on', k === n));
+    dots.forEach((el, k) => el.setAttribute('aria-current', k === n));
+  }
+  function plan() {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (!paused && !document.hidden && slides[i].offsetParent) show((i + 1) % slides.length);
+      plan();
+    }, 8000);
+  }
+  dots.forEach((el, k) => el.addEventListener('click', () => { show(k); plan(); }));
+  pause.addEventListener('click', () => { paused = !paused; pause.textContent = paused ? 'Spustiť' : 'Pozastaviť'; });
+  show(0); plan();
+})();
+</script>
+<script>
+// Čiara pri prepnutí karty
+document.addEventListener('DOMContentLoaded', () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const watch = new MutationObserver(list => {
+    if (!list.some(m => m.target.classList.contains('active') && !(m.oldValue || '').split(' ').includes('active'))) return;
+    document.querySelectorAll('.tab-sweep').forEach(el => el.remove());
+    const line = document.createElement('div');
+    line.className = 'tab-sweep';
+    document.body.appendChild(line);
+    line.addEventListener('animationend', () => line.remove());
+  });
+  setTimeout(() => document.querySelectorAll('.tab-panel').forEach(p => watch.observe(p, { attributes: true, attributeFilter: ['class'], attributeOldValue: true })), 0);
+});
 </script>
 </body>
 </html>
