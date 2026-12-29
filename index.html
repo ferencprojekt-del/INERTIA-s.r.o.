@@ -488,8 +488,7 @@ body:has(#splash) .hero * { animation-play-state: paused; }
 .cad-dot { width: 24px; height: 24px; background: none; border: 0; cursor: pointer; }
 .cad-dot::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: #64748b; }
 .cad-dot[aria-current="true"]::before { background: #fb923c; }
-.cad-pause { margin-left: 10px; background: none; border: 1px solid #64748b; color: #cbd5e1; font-size: 0.75rem; padding: 3px 8px; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .cad-blueprint * { animation: none !important; stroke-dashoffset: 0 !important; transform: none; } .cad-pause { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cad-blueprint * { animation: none !important; stroke-dashoffset: 0 !important; transform: none; } }
 /* Prechod medzi kartami: odkrytie zľava s oranžovou čiarou */
 @media (prefers-reduced-motion: no-preference) {
   .tab-panel.active { animation: tabReveal 0.65s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
@@ -503,6 +502,15 @@ body:has(#splash) .hero * { animation-play-state: paused; }
 .watermark { display: block; width: min(300px, 70%); height: auto; max-height: 190px; object-fit: contain; margin: 0 auto 24px; filter: brightness(0) invert(1); opacity: 0.4; pointer-events: none; }
 .watermark-contact { margin: 36px auto 0; }
 @media (max-width: 900px) { .hero-side .watermark { max-height: 110px; } }
+/* Menší rámček animácie s odstupom od spodného riadku */
+.hero-side { width: 100%; max-width: 380px; justify-self: end; margin-bottom: 36px; }
+.hero-side .cad-blueprint { padding: 14px; margin: 0; max-width: none; }
+.hero-side .watermark { max-height: 150px; margin-bottom: 18px; }
+.hero-btns { margin-bottom: 24px; }
+@media (max-width: 900px) { .hero-side { justify-self: center; } }
+#priloha { color: #cbd5e1; border: 1px dashed rgba(255,255,255,0.35); padding: 10px; width: 100%; cursor: pointer; font: inherit; font-size: 0.86rem; }
+#priloha::file-selector-button { margin-right: 12px; padding: 6px 12px; border: 0; border-radius: 2px; background: #fff; color: #10263f; font-weight: 600; cursor: pointer; }
+#priloha-info { color: #94a3b8; font-size: 0.78rem; }
 </style>
 </head>
 <body>
@@ -606,7 +614,7 @@ body:has(#splash) .hero * { animation-play-state: paused; }
 <div class="cad-header"><span>REZ OBJEKTOM</span><span>Nosná konštrukcia</span></div>
 <svg class="cad-svg" viewBox="0 0 320 270" fill="none" aria-hidden="true"><path class="d" pathLength="1" d="M30 215H290" stroke="#64748b" stroke-width="2" stroke-linecap="round" style="animation-delay:0s"/><path class="d" pathLength="1" d="M80 215V183" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.3s"/><path class="d" pathLength="1" d="M133 215V183" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.3s"/><path class="d" pathLength="1" d="M187 215V183" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.3s"/><path class="d" pathLength="1" d="M240 215V183" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.3s"/><path class="d" pathLength="1" d="M72 183H248" stroke="#ea580c" stroke-width="4" stroke-linecap="round" style="animation-delay:0.55s"/><path class="d" pathLength="1" d="M80 183V151" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.8s"/><path class="d" pathLength="1" d="M133 183V151" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.8s"/><path class="d" pathLength="1" d="M187 183V151" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.8s"/><path class="d" pathLength="1" d="M240 183V151" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:0.8s"/><path class="d" pathLength="1" d="M72 151H248" stroke="#ea580c" stroke-width="4" stroke-linecap="round" style="animation-delay:1.05s"/><path class="d" pathLength="1" d="M80 151V119" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.3s"/><path class="d" pathLength="1" d="M133 151V119" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.3s"/><path class="d" pathLength="1" d="M187 151V119" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.3s"/><path class="d" pathLength="1" d="M240 151V119" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.3s"/><path class="d" pathLength="1" d="M72 119H248" stroke="#ea580c" stroke-width="4" stroke-linecap="round" style="animation-delay:1.55s"/><path class="d" pathLength="1" d="M80 119V87" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.8s"/><path class="d" pathLength="1" d="M133 119V87" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.8s"/><path class="d" pathLength="1" d="M187 119V87" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.8s"/><path class="d" pathLength="1" d="M240 119V87" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:1.8s"/><path class="d" pathLength="1" d="M72 87H248" stroke="#ea580c" stroke-width="4" stroke-linecap="round" style="animation-delay:2.05s"/><path class="d" pathLength="1" d="M80 87V55" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:2.3s"/><path class="d" pathLength="1" d="M133 87V55" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:2.3s"/><path class="d" pathLength="1" d="M187 87V55" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:2.3s"/><path class="d" pathLength="1" d="M240 87V55" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" style="animation-delay:2.3s"/><path class="d" pathLength="1" d="M72 55H248" stroke="#ea580c" stroke-width="4" stroke-linecap="round" style="animation-delay:2.55s"/><path class="d" pathLength="1" d="M133 55V30H187V55" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" style="animation-delay:3s"/><path class="d" pathLength="1" d="M265 215V55M259 215h12M259 55h12" stroke="#64748b" stroke-width="1.2" stroke-linecap="round" style="animation-delay:3s"/><text class="f" x="272" y="138" fill="#94a3b8" font-family="monospace" font-size="11" style="animation-delay:3.3s">5 NP</text><text class="f" x="112" y="240" fill="#fb923c" font-family="monospace" font-size="11" style="animation-delay:3.3s">monolitický ŽB skelet</text></svg>
 </div>
-<div class="cad-controls"><button type="button" class="cad-dot" aria-label="Výkres 1"></button><button type="button" class="cad-dot" aria-label="Výkres 2"></button><button type="button" class="cad-dot" aria-label="Výkres 3"></button><button type="button" class="cad-dot" aria-label="Výkres 4"></button><button type="button" class="cad-dot" aria-label="Výkres 5"></button><button type="button" class="cad-pause">Pozastaviť</button></div>
+<div class="cad-controls"><button type="button" class="cad-dot" aria-label="Výkres 1"></button><button type="button" class="cad-dot" aria-label="Výkres 2"></button><button type="button" class="cad-dot" aria-label="Výkres 3"></button><button type="button" class="cad-dot" aria-label="Výkres 4"></button><button type="button" class="cad-dot" aria-label="Výkres 5"></button></div>
 </div>
 </div>
 </div>
@@ -825,18 +833,19 @@ body:has(#splash) .hero * { animation-play-state: paused; }
 <img class="watermark watermark-contact" src="logo.png" alt="">
 </div>
 
-<form class="contact-form" action="https://formsubmit.co/ferenc@inertia.sk" method="POST">
+<form class="contact-form" action="https://formsubmit.co/ferenc@inertia.sk" method="POST" enctype="multipart/form-data">
 <h3>Nezáväzný dopyt</h3>
 <input type="hidden" name="_subject" value="Nový dopyt z webu INERTIA, s.r.o.">
 <div class="form-group"><label for="meno">Meno / Názov firmy *</label><input type="text" id="meno" name="Meno" required placeholder="Napr. Ing. Peter Novák"></div>
 <div class="form-group"><label for="email">Váš e-mail *</label><input type="email" id="email" name="Email" required placeholder="vas@email.sk"></div>
 <div class="form-group"><label for="telefon">Telefónne číslo</label><input type="tel" id="telefon" name="Telefon" placeholder="+421 9XX XXX XXX"></div>
 <div class="form-group"><label for="sprava">Stručný popis projektu *</label><textarea id="sprava" name="Sprava" required placeholder="Typ stavby, lokalita, stupeň dokumentácie..."></textarea></div>
+<div class="form-group"><label for="priloha">Príloha (nepovinné)</label><input type="file" id="priloha" name="attachment" accept=".pdf,.jpg,.jpeg,.png,.dwg,.dxf,.zip" aria-describedby="priloha-info"><small id="priloha-info">PDF, JPG, PNG, DWG, DXF alebo ZIP, najviac 10 MB. Viac súborov zabaľte do ZIP.</small></div>
 <button type="submit" class="btn">Odoslať dopyt</button>
 <details class="privacy">
 <summary>Informácie o spracúvaní osobných údajov</summary>
 <p>Prevádzkovateľom je INERTIA, s.r.o., Furdekova 1620/6, 851 03 Bratislava, IČO: 54 192 641, e-mail: ferenc@inertia.sk.</p>
-<p>Údaje z formulára (meno alebo názov firmy, e-mail, telefón a popis projektu) spracúvame na vybavenie vášho dopytu a prípravu ponuky. Právnym základom sú opatrenia pred uzavretím zmluvy na vašu žiadosť (čl. 6 ods. 1 písm. b) GDPR), pri kontaktných osobách firiem náš oprávnený záujem odpovedať na dopyt (čl. 6 ods. 1 písm. f) GDPR).</p>
+<p>Údaje z formulára (meno alebo názov firmy, e-mail, telefón, popis projektu a priložený súbor) spracúvame na vybavenie vášho dopytu a prípravu ponuky. Právnym základom sú opatrenia pred uzavretím zmluvy na vašu žiadosť (čl. 6 ods. 1 písm. b) GDPR), pri kontaktných osobách firiem náš oprávnený záujem odpovedať na dopyt (čl. 6 ods. 1 písm. f) GDPR).</p>
 <p>Formulár odosiela služba FormSubmit, ktorá údaje spracúva pri ich doručení. Údaje uchovávame len po dobu potrebnú na vybavenie dopytu a splnenie zákonných povinností.</p>
 <p>Máte právo na prístup k údajom, ich opravu, vymazanie, obmedzenie spracúvania, prenosnosť a právo namietať. Sťažnosť môžete podať na Úrad na ochranu osobných údajov SR.</p>
 </details>
@@ -1116,7 +1125,6 @@ lbWrap.addEventListener('touchend', e => {
 <script>
 (function () {
   const slides = document.querySelectorAll('.cad-slide'), dots = document.querySelectorAll('.cad-dot');
-  const pause = document.querySelector('.cad-pause');
   let i = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, timer;
   function show(n) {
     i = n;
@@ -1131,7 +1139,6 @@ lbWrap.addEventListener('touchend', e => {
     }, 8000);
   }
   dots.forEach((el, k) => el.addEventListener('click', () => { show(k); plan(); }));
-  pause.addEventListener('click', () => { paused = !paused; pause.textContent = paused ? 'Spustiť' : 'Pozastaviť'; });
   show(0); plan();
 })();
 </script>
@@ -1149,6 +1156,17 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   setTimeout(() => document.querySelectorAll('.tab-panel').forEach(p => watch.observe(p, { attributes: true, attributeFilter: ['class'], attributeOldValue: true })), 0);
 });
+</script>
+<script>
+// Kontrola veľkosti prílohy
+(function () {
+  const input = document.getElementById('priloha');
+  input.addEventListener('change', () => {
+    const big = input.files[0] && input.files[0].size > 10 * 1024 * 1024;
+    input.setCustomValidity(big ? 'Súbor je väčší ako 10 MB. Zmenšite ho, alebo ho pošlite e-mailom.' : '');
+    if (big) input.reportValidity();
+  });
+})();
 </script>
 </body>
 </html>
