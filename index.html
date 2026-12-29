@@ -453,31 +453,6 @@ body:has(#splash) .hero * { animation-play-state: paused; }
   .tab-panel.active, .tab-panel.active :is(.service-card, .project-card, .feat) { animation: none; }
 }
 .tab-panel.active .project-card:nth-child(7) { animation-delay: 0.6s; }
-/* ===== Grafika v štýle výkresu (celý blok možno zmazať a vrátiť pôvodný vzhľad) ===== */
-:root { --primary: #10263f; --accent: #e45a0c; --bg-subtle: #f3f6f9; --border: #cfd9e4; --ink: #10263f; }
-.hero, .contact-box { background-color: #10263f; background-image: linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
-.hero::before { display: none; }
-.hero h1 { font-size: clamp(2.1rem, 3.8vw, 3rem); letter-spacing: -0.02em; }
-.hero-tag, .btn, .btn-ghost, .nav-cta, .gallery-btn, .photo-pill { border-radius: 2px !important; }
-.hero-tag { text-transform: none; }
-.cad-blueprint { border-radius: 2px; background: rgba(8,24,43,0.8); border: 1px solid rgba(255,255,255,0.55); outline: 1px solid rgba(255,255,255,0.18); outline-offset: 6px; }
-.stats-bar { gap: 0; padding-top: 0; border: 1px solid rgba(255,255,255,0.35); }
-.stat-item { padding: 18px 20px; border-right: 1px solid rgba(255,255,255,0.2); }
-.stat-item:last-child { border-right: 0; }
-.section-title { position: relative; display: inline-block; padding-bottom: 18px; letter-spacing: -0.01em; }
-.section-title::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 11px; background: linear-gradient(var(--accent), var(--accent)) left center / 1px 11px no-repeat, linear-gradient(var(--accent), var(--accent)) right center / 1px 11px no-repeat, linear-gradient(var(--accent), var(--accent)) center / 100% 1px no-repeat; }
-.section-head .section-subtitle { display: block; margin-top: 6px; }
-.service-card, .project-card, .feat { border-radius: 2px; border-color: #b9c7d6; box-shadow: none; }
-.service-card, .feat { border-top: 3px solid var(--ink); }
-.service-card:hover, .project-card:hover { border-color: var(--ink); box-shadow: 8px 8px 0 rgba(16,38,63,0.1); }
-.icon-box { background: transparent; border: 1.5px solid var(--accent); border-radius: 50%; font-size: 1rem; }
-.project-cover { height: 270px; border-bottom: 1px solid #b9c7d6; }
-.loc-tag { text-transform: none; font-size: 0.86rem; }
-.project-footer { margin-left: -28px; margin-right: -28px; margin-bottom: -28px; padding: 18px 28px 22px; background: var(--bg-subtle); border-top: 1px solid #b9c7d6; }
-.gallery-btn { background: #fff; border-color: var(--ink); }
-.contact-box { border-radius: 2px; }
-.details, .contact-form { border-radius: 2px; }
-@media (max-width: 600px) { .stat-item { border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.2); } .stat-item:last-child { border-bottom: 0; } }
 </style>
 </head>
 <body>
@@ -568,7 +543,7 @@ body:has(#splash) .hero * { animation-play-state: paused; }
 <div class="stat-item"><strong>Eurokód</strong><span>Návrh podľa platných STN EN noriem</span></div>
 <div class="stat-item"><strong>DSP / RP</strong><span>Kompletné stupne dokumentácie</span></div>
 <div class="stat-item"><strong>Do 168 m</strong><span>Skúsenosti aj s výškovými budovami</span></div>
-<div class="stat-item"><strong>Celá SR</strong><span>Projekčná činnosť a autorský dozor</span></div>
+<div class="stat-item"><strong>SR/CZ</strong><span>Projekčná činnosť a autorský dozor</span></div>
 </div>
 </div>
 </div>
