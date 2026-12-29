@@ -513,6 +513,8 @@ body:has(#splash) .hero * { animation-play-state: paused; }
 #priloha { color: #cbd5e1; border: 1px dashed rgba(255,255,255,0.35); padding: 10px; width: 100%; cursor: pointer; font: inherit; font-size: 0.86rem; }
 #priloha::file-selector-button { margin-right: 12px; padding: 6px 12px; border: 0; border-radius: 2px; background: #fff; color: #10263f; font-weight: 600; cursor: pointer; }
 #priloha-info { color: #94a3b8; font-size: 0.78rem; }
+.map-consent { min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; background-color: var(--bg-subtle); background-image: linear-gradient(rgba(15,23,42,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.06) 1px, transparent 1px); background-size: 32px 32px; }
+.map-consent p { max-width: 460px; margin: 0; }
 </style>
 </head>
 <body>
@@ -856,7 +858,12 @@ body:has(#splash) .hero * { animation-play-state: paused; }
 </div>
 </div>
 <div class="map-wrap">
-<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10653.685958411847!2d17.110659737230833!3d48.12139454178026!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476c8908f54ef74d%3A0xc87765b7ec78a387!2sFurdekova%201620%2F6%2C%20851%2003%20Petr%C5%BEalka!5e0!3m2!1ssk!2ssk!4v1798329757787!5m2!1ssk!2ssk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="map-consent">
+<p><strong>Furdekova 1620/6, 851 03 Bratislava</strong></p>
+<p>Po zobrazení mapy sa pripojíte k službe Google Maps, ktorá môže získať vašu IP adresu a ukladať cookies.</p>
+<button type="button" class="btn" id="map-load">Zobraziť mapu</button>
+</div>
+<template id="map-template"><iframe title="Mapa: sídlo INERTIA, Furdekova 1620/6, Bratislava" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10653.685958411847!2d17.110659737230833!3d48.12139454178026!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476c8908f54ef74d%3A0xc87765b7ec78a387!2sFurdekova%201620%2F6%2C%20851%2003%20Petr%C5%BEalka!5e0!3m2!1ssk!2ssk!4v1798329757787!5m2!1ssk!2ssk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div>
 </section>
 
 <footer>
@@ -1170,6 +1177,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (big) input.reportValidity();
   });
 })();
+</script>
+<script>
+// Mapa sa načíta až po kliknutí
+document.getElementById('map-load').addEventListener('click', e => {
+  const box = e.target.closest('.map-consent');
+  box.replaceWith(document.getElementById('map-template').content.cloneNode(true));
+});
 </script>
 </body>
 </html>
